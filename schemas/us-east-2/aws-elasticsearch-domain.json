@@ -133,14 +133,14 @@
       "properties" : {
         "SecurityGroupIds" : {
           "type" : "array",
-          "uniqueItems" : false,
+          "uniqueItems" : true,
           "items" : {
             "type" : "string"
           }
         },
         "SubnetIds" : {
           "type" : "array",
-          "uniqueItems" : false,
+          "uniqueItems" : true,
           "items" : {
             "type" : "string"
           }
