@@ -807,6 +807,32 @@
       "maxItems" : 1,
       "insertionOrder" : false
     },
+    "CpuArchitecture" : {
+      "type" : "string",
+      "description" : "CPU architecture for the agent runtime",
+      "enum" : [ "ARM64", "X86_64" ]
+    },
+    "CpuConfiguration" : {
+      "type" : "object",
+      "description" : "CPU configuration for the agent runtime",
+      "properties" : {
+        "Architecture" : {
+          "$ref" : "#/definitions/CpuArchitecture"
+        }
+      },
+      "required" : [ "Architecture" ],
+      "additionalProperties" : false
+    },
+    "CpuConfigurations" : {
+      "type" : "array",
+      "description" : "List of CPU configurations for the agent runtime",
+      "items" : {
+        "$ref" : "#/definitions/CpuConfiguration"
+      },
+      "minItems" : 0,
+      "maxItems" : 1,
+      "insertionOrder" : false
+    },
     "PrivateEndpoint" : {
       "type" : "object",
       "description" : "Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.",
@@ -1076,6 +1102,10 @@
     "WorkloadIdentityTemplateArn" : {
       "$ref" : "#/definitions/WorkloadIdentityTemplateArn"
     },
+    "CpuConfigurations" : {
+      "$ref" : "#/definitions/CpuConfigurations",
+      "description" : "CPU configurations for the agent runtime"
+    },
     "AgentRuntimeVersion" : {
       "$ref" : "#/definitions/AgentRuntimeVersion",
       "description" : "Version of the Agent"
@@ -1106,7 +1136,7 @@
   },
   "primaryIdentifier" : [ "/properties/AgentRuntimeId" ],
   "required" : [ "AgentRuntimeName", "AgentRuntimeArtifact", "RoleArn" ],
-  "createOnlyProperties" : [ "/properties/AgentRuntimeName" ],
+  "createOnlyProperties" : [ "/properties/AgentRuntimeName", "/properties/CpuConfigurations" ],
   "readOnlyProperties" : [ "/properties/AgentRuntimeArn", "/properties/AgentRuntimeId", "/properties/AgentRuntimeVersion", "/properties/Status", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/WorkloadIdentityDetails", "/properties/FailureReason" ],
   "replacementStrategy" : "create_then_delete",
   "handlers" : {
