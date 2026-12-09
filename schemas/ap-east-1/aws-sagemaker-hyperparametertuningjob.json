@@ -1,0 +1,1193 @@
+{
+  "typeName" : "AWS::SageMaker::HyperParameterTuningJob",
+  "description" : "Resource schema for AWS::SageMaker::HyperParameterTuningJob",
+  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-sagemaker",
+  "definitions" : {
+    "InstanceType" : {
+      "type" : "string",
+      "enum" : [ "ml.m4.xlarge", "ml.m4.2xlarge", "ml.m4.4xlarge", "ml.m4.10xlarge", "ml.m4.16xlarge", "ml.g4dn.xlarge", "ml.g4dn.2xlarge", "ml.g4dn.4xlarge", "ml.g4dn.8xlarge", "ml.g4dn.12xlarge", "ml.g4dn.16xlarge", "ml.m5.large", "ml.m5.xlarge", "ml.m5.2xlarge", "ml.m5.4xlarge", "ml.m5.12xlarge", "ml.m5.24xlarge", "ml.c4.xlarge", "ml.c4.2xlarge", "ml.c4.4xlarge", "ml.c4.8xlarge", "ml.p2.xlarge", "ml.p2.8xlarge", "ml.p2.16xlarge", "ml.p3.2xlarge", "ml.p3.8xlarge", "ml.p3.16xlarge", "ml.p3dn.24xlarge", "ml.p4d.24xlarge", "ml.p4de.24xlarge", "ml.p5.48xlarge", "ml.p5e.48xlarge", "ml.p5en.48xlarge", "ml.c5.xlarge", "ml.c5.2xlarge", "ml.c5.4xlarge", "ml.c5.9xlarge", "ml.c5.18xlarge", "ml.c5n.xlarge", "ml.c5n.2xlarge", "ml.c5n.4xlarge", "ml.c5n.9xlarge", "ml.c5n.18xlarge", "ml.g5.xlarge", "ml.g5.2xlarge", "ml.g5.4xlarge", "ml.g5.8xlarge", "ml.g5.16xlarge", "ml.g5.12xlarge", "ml.g5.24xlarge", "ml.g5.48xlarge", "ml.g6.xlarge", "ml.g6.2xlarge", "ml.g6.4xlarge", "ml.g6.8xlarge", "ml.g6.16xlarge", "ml.g6.12xlarge", "ml.g6.24xlarge", "ml.g6.48xlarge", "ml.g6e.xlarge", "ml.g6e.2xlarge", "ml.g6e.4xlarge", "ml.g6e.8xlarge", "ml.g6e.16xlarge", "ml.g6e.12xlarge", "ml.g6e.24xlarge", "ml.g6e.48xlarge", "ml.trn1.2xlarge", "ml.trn1.32xlarge", "ml.trn1n.32xlarge", "ml.trn2.48xlarge", "ml.m6i.large", "ml.m6i.xlarge", "ml.m6i.2xlarge", "ml.m6i.4xlarge", "ml.m6i.8xlarge", "ml.m6i.12xlarge", "ml.m6i.16xlarge", "ml.m6i.24xlarge", "ml.m6i.32xlarge", "ml.c6i.xlarge", "ml.c6i.2xlarge", "ml.c6i.8xlarge", "ml.c6i.4xlarge", "ml.c6i.12xlarge", "ml.c6i.16xlarge", "ml.c6i.24xlarge", "ml.c6i.32xlarge", "ml.r5d.large", "ml.r5d.xlarge", "ml.r5d.2xlarge", "ml.r5d.4xlarge", "ml.r5d.8xlarge", "ml.r5d.12xlarge", "ml.r5d.16xlarge", "ml.r5d.24xlarge", "ml.t3.medium", "ml.t3.large", "ml.t3.xlarge", "ml.t3.2xlarge", "ml.r5.large", "ml.r5.xlarge", "ml.r5.2xlarge", "ml.r5.4xlarge", "ml.r5.8xlarge", "ml.r5.12xlarge", "ml.r5.16xlarge", "ml.r5.24xlarge", "ml.p6-b200.48xlarge", "ml.m7i.large", "ml.m7i.xlarge", "ml.m7i.2xlarge", "ml.m7i.4xlarge", "ml.m7i.8xlarge", "ml.m7i.12xlarge", "ml.m7i.16xlarge", "ml.m7i.24xlarge", "ml.m7i.48xlarge", "ml.c7i.large", "ml.c7i.xlarge", "ml.c7i.2xlarge", "ml.c7i.4xlarge", "ml.c7i.8xlarge", "ml.c7i.12xlarge", "ml.c7i.16xlarge", "ml.c7i.24xlarge", "ml.c7i.48xlarge", "ml.r7i.large", "ml.r7i.xlarge", "ml.r7i.2xlarge", "ml.r7i.4xlarge", "ml.r7i.8xlarge", "ml.r7i.12xlarge", "ml.r7i.16xlarge", "ml.r7i.24xlarge", "ml.r7i.48xlarge", "ml.p6e-gb200.36xlarge", "ml.p5.4xlarge" ]
+    },
+    "ParameterRanges" : {
+      "type" : "object",
+      "description" : "Ranges of hyperparameters that a hyperparameter tuning job can search",
+      "properties" : {
+        "CategoricalParameterRanges" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "Name" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "Values" : {
+                "type" : "array",
+                "minItems" : 1,
+                "maxItems" : 30,
+                "items" : {
+                  "type" : "string",
+                  "minLength" : 0,
+                  "maxLength" : 256
+                }
+              }
+            },
+            "required" : [ "Name", "Values" ],
+            "additionalProperties" : false
+          }
+        },
+        "ContinuousParameterRanges" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "Name" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "MinValue" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "MaxValue" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "ScalingType" : {
+                "type" : "string",
+                "enum" : [ "Auto", "Linear", "Logarithmic", "ReverseLogarithmic" ]
+              }
+            },
+            "required" : [ "Name", "MinValue", "MaxValue" ],
+            "additionalProperties" : false
+          }
+        },
+        "IntegerParameterRanges" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "Name" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "MinValue" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "MaxValue" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "ScalingType" : {
+                "type" : "string",
+                "enum" : [ "Auto", "Linear", "Logarithmic", "ReverseLogarithmic" ]
+              }
+            },
+            "required" : [ "Name", "MinValue", "MaxValue" ],
+            "additionalProperties" : false
+          }
+        },
+        "AutoParameters" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "Name" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              },
+              "ValueHint" : {
+                "type" : "string",
+                "minLength" : 0,
+                "maxLength" : 256
+              }
+            },
+            "required" : [ "Name", "ValueHint" ],
+            "additionalProperties" : false
+          }
+        }
+      },
+      "additionalProperties" : false
+    },
+    "HyperParameterTuningInstanceConfig" : {
+      "type" : "object",
+      "properties" : {
+        "InstanceCount" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "InstanceType" : {
+          "$ref" : "#/definitions/InstanceType"
+        },
+        "VolumeSizeInGB" : {
+          "type" : "integer",
+          "minimum" : 1
+        }
+      },
+      "required" : [ "InstanceCount", "InstanceType", "VolumeSizeInGB" ],
+      "additionalProperties" : false
+    },
+    "HyperParameterTuningResourceConfig" : {
+      "type" : "object",
+      "properties" : {
+        "AllocationStrategy" : {
+          "type" : "string",
+          "enum" : [ "Prioritized" ]
+        },
+        "InstanceConfigs" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/HyperParameterTuningInstanceConfig"
+          },
+          "minItems" : 1
+        },
+        "InstanceCount" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "InstanceType" : {
+          "$ref" : "#/definitions/InstanceType"
+        },
+        "VolumeKmsKeyId" : {
+          "type" : "string",
+          "pattern" : "[a-zA-Z0-9:/_-]+",
+          "minLength" : 1,
+          "maxLength" : 2048
+        },
+        "VolumeSizeInGB" : {
+          "type" : "integer",
+          "minimum" : 0
+        }
+      },
+      "additionalProperties" : false
+    },
+    "ResourceLimits" : {
+      "type" : "object",
+      "description" : "Resources limits for the tuning job",
+      "properties" : {
+        "MaxNumberOfTrainingJobs" : {
+          "type" : "integer",
+          "minimum" : 1
+        },
+        "MaxParallelTrainingJobs" : {
+          "type" : "integer",
+          "minimum" : 1
+        },
+        "MaxRuntimeInSeconds" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "maximum" : 15768000
+        }
+      },
+      "required" : [ "MaxParallelTrainingJobs" ],
+      "additionalProperties" : false
+    },
+    "HyperParameterTuningJobConfig" : {
+      "type" : "object",
+      "description" : "Configuration for the hyperparameter tuning job",
+      "properties" : {
+        "HyperParameterTuningJobObjective" : {
+          "type" : "object",
+          "description" : "Specifies the metric used to evaluate training jobs",
+          "properties" : {
+            "MetricName" : {
+              "type" : "string",
+              "description" : "Name of the metric to optimize",
+              "pattern" : ".+",
+              "minLength" : 1,
+              "maxLength" : 255
+            },
+            "Type" : {
+              "type" : "string",
+              "enum" : [ "Maximize", "Minimize" ],
+              "description" : "Whether to minimize or maximize the objective metric"
+            }
+          },
+          "required" : [ "MetricName", "Type" ],
+          "additionalProperties" : false
+        },
+        "ParameterRanges" : {
+          "$ref" : "#/definitions/ParameterRanges"
+        },
+        "ResourceLimits" : {
+          "$ref" : "#/definitions/ResourceLimits"
+        },
+        "Strategy" : {
+          "type" : "string",
+          "description" : "Strategy to use for hyperparameter tuning",
+          "enum" : [ "Bayesian", "Random", "Hyperband", "Grid" ]
+        },
+        "RandomSeed" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "TrainingJobEarlyStoppingType" : {
+          "type" : "string",
+          "enum" : [ "Off", "Auto" ]
+        },
+        "TuningJobCompletionCriteria" : {
+          "type" : "object",
+          "properties" : {
+            "TargetObjectiveMetricValue" : {
+              "type" : "number"
+            },
+            "BestObjectiveNotImproving" : {
+              "type" : "object",
+              "properties" : {
+                "MaxNumberOfTrainingJobsNotImproving" : {
+                  "type" : "integer",
+                  "minimum" : 3
+                }
+              },
+              "additionalProperties" : false
+            },
+            "ConvergenceDetected" : {
+              "type" : "object",
+              "properties" : {
+                "CompleteOnConvergence" : {
+                  "type" : "string",
+                  "enum" : [ "Disabled", "Enabled" ]
+                }
+              },
+              "additionalProperties" : false
+            }
+          },
+          "additionalProperties" : false
+        },
+        "StrategyConfig" : {
+          "type" : "object",
+          "properties" : {
+            "HyperbandStrategyConfig" : {
+              "type" : "object",
+              "properties" : {
+                "MaxResource" : {
+                  "type" : "integer",
+                  "minimum" : 1
+                },
+                "MinResource" : {
+                  "type" : "integer",
+                  "minimum" : 1
+                }
+              },
+              "additionalProperties" : false
+            }
+          },
+          "additionalProperties" : false
+        }
+      },
+      "required" : [ "Strategy", "ResourceLimits" ],
+      "additionalProperties" : false
+    },
+    "TrainingJobDefinition" : {
+      "type" : "object",
+      "properties" : {
+        "AlgorithmSpecification" : {
+          "type" : "object",
+          "properties" : {
+            "TrainingImage" : {
+              "type" : "string",
+              "minLength" : 1,
+              "maxLength" : 255
+            },
+            "TrainingInputMode" : {
+              "type" : "string",
+              "enum" : [ "Pipe", "File", "FastFile" ]
+            },
+            "AlgorithmName" : {
+              "type" : "string",
+              "pattern" : "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:algorithm\\/[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])$",
+              "minLength" : 1,
+              "maxLength" : 170
+            },
+            "MetricDefinitions" : {
+              "type" : "array",
+              "items" : {
+                "type" : "object",
+                "properties" : {
+                  "Name" : {
+                    "type" : "string",
+                    "pattern" : ".+",
+                    "minLength" : 1,
+                    "maxLength" : 255
+                  },
+                  "Regex" : {
+                    "type" : "string",
+                    "pattern" : ".+",
+                    "minLength" : 1,
+                    "maxLength" : 500
+                  }
+                },
+                "required" : [ "Name", "Regex" ],
+                "additionalProperties" : false
+              },
+              "minItems" : 0,
+              "maxItems" : 40
+            }
+          },
+          "required" : [ "TrainingInputMode" ],
+          "additionalProperties" : false
+        },
+        "OutputDataConfig" : {
+          "type" : "object",
+          "properties" : {
+            "KmsKeyId" : {
+              "type" : "string",
+              "description" : "The AWS KMS key used to encrypt the output data",
+              "pattern" : ".*",
+              "minLength" : 1,
+              "maxLength" : 2048
+            },
+            "S3OutputPath" : {
+              "type" : "string",
+              "description" : "The S3 path where you want Amazon SageMaker to store the output data",
+              "pattern" : "^(https|s3)://([^/]+)/?(.*)$",
+              "minLength" : 1,
+              "maxLength" : 1024
+            },
+            "CompressionType" : {
+              "type" : "string",
+              "description" : "Compression type for output data",
+              "enum" : [ "None", "Gzip" ]
+            }
+          },
+          "required" : [ "S3OutputPath" ],
+          "additionalProperties" : false
+        },
+        "RoleArn" : {
+          "type" : "string",
+          "pattern" : "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+          "minLength" : 20,
+          "maxLength" : 2048
+        },
+        "StoppingCondition" : {
+          "type" : "object",
+          "properties" : {
+            "MaxPendingTimeInSeconds" : {
+              "type" : "integer",
+              "minimum" : 7200,
+              "maximum" : 2419200
+            },
+            "MaxRuntimeInSeconds" : {
+              "type" : "integer",
+              "minimum" : 1
+            },
+            "MaxWaitTimeInSeconds" : {
+              "type" : "integer",
+              "minimum" : 1
+            }
+          },
+          "additionalProperties" : false
+        },
+        "CheckpointConfig" : {
+          "type" : "object",
+          "properties" : {
+            "LocalPath" : {
+              "type" : "string",
+              "pattern" : "^[a-zA-Z0-9/\\-_\\.]+$",
+              "minLength" : 1,
+              "maxLength" : 1024
+            },
+            "S3Uri" : {
+              "type" : "string",
+              "pattern" : "^(https|s3)://([^/]+)/?(.*)$",
+              "minLength" : 1,
+              "maxLength" : 1024
+            }
+          },
+          "additionalProperties" : false
+        },
+        "InputDataConfig" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "ChannelName" : {
+                "type" : "string"
+              },
+              "DataSource" : {
+                "type" : "object",
+                "properties" : {
+                  "S3DataSource" : {
+                    "type" : "object",
+                    "properties" : {
+                      "S3DataType" : {
+                        "type" : "string"
+                      },
+                      "S3Uri" : {
+                        "type" : "string"
+                      },
+                      "S3DataDistributionType" : {
+                        "type" : "string"
+                      }
+                    },
+                    "required" : [ "S3DataType", "S3Uri" ],
+                    "additionalProperties" : false
+                  }
+                },
+                "required" : [ "S3DataSource" ],
+                "additionalProperties" : false
+              }
+            },
+            "required" : [ "ChannelName", "DataSource" ],
+            "additionalProperties" : false
+          }
+        },
+        "DefinitionName" : {
+          "type" : "string",
+          "pattern" : "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}",
+          "minLength" : 1,
+          "maxLength" : 64
+        },
+        "EnableInterContainerTrafficEncryption" : {
+          "type" : "boolean"
+        },
+        "EnableManagedSpotTraining" : {
+          "type" : "boolean"
+        },
+        "EnableNetworkIsolation" : {
+          "type" : "boolean"
+        },
+        "Environment" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^[a-zA-Z_][a-zA-Z0-9_]*$" : {
+              "type" : "string",
+              "pattern" : "[\\S\\s]*",
+              "minLength" : 0,
+              "maxLength" : 512
+            }
+          },
+          "minProperties" : 0,
+          "maxProperties" : 48,
+          "additionalProperties" : false
+        },
+        "HyperParameterRanges" : {
+          "$ref" : "#/definitions/ParameterRanges"
+        },
+        "ResourceConfig" : {
+          "type" : "object",
+          "properties" : {
+            "VolumeSizeInGB" : {
+              "type" : "integer",
+              "minimum" : 1
+            },
+            "InstanceCount" : {
+              "type" : "integer",
+              "minimum" : 0
+            },
+            "InstanceGroups" : {
+              "type" : "array",
+              "items" : {
+                "type" : "object",
+                "properties" : {
+                  "InstanceCount" : {
+                    "type" : "integer",
+                    "minimum" : 0
+                  },
+                  "InstanceGroupName" : {
+                    "type" : "string",
+                    "pattern" : ".+",
+                    "minLength" : 1,
+                    "maxLength" : 64
+                  },
+                  "InstanceType" : {
+                    "$ref" : "#/definitions/InstanceType"
+                  }
+                },
+                "required" : [ "InstanceCount", "InstanceGroupName", "InstanceType" ],
+                "additionalProperties" : false
+              },
+              "minItems" : 0,
+              "maxItems" : 5
+            },
+            "InstancePlacementConfig" : {
+              "type" : "object",
+              "properties" : {
+                "EnableMultipleJobs" : {
+                  "type" : "boolean"
+                },
+                "PlacementSpecifications" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "object",
+                    "properties" : {
+                      "InstanceCount" : {
+                        "type" : "integer",
+                        "minimum" : 0
+                      },
+                      "UltraServerId" : {
+                        "type" : "string",
+                        "minLength" : 0,
+                        "maxLength" : 256
+                      }
+                    },
+                    "required" : [ "InstanceCount" ],
+                    "additionalProperties" : false
+                  },
+                  "minItems" : 0,
+                  "maxItems" : 10
+                }
+              },
+              "additionalProperties" : false
+            },
+            "InstanceType" : {
+              "$ref" : "#/definitions/InstanceType"
+            },
+            "KeepAlivePeriodInSeconds" : {
+              "type" : "integer",
+              "minimum" : 0,
+              "maximum" : 3600
+            },
+            "TrainingPlanArn" : {
+              "type" : "string",
+              "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-plan/.*$",
+              "minLength" : 50,
+              "maxLength" : 2048
+            },
+            "VolumeKmsKeyId" : {
+              "type" : "string",
+              "pattern" : "^[a-zA-Z0-9:/_-]*$",
+              "minLength" : 0,
+              "maxLength" : 2048
+            }
+          },
+          "required" : [ "VolumeSizeInGB" ],
+          "additionalProperties" : false
+        },
+        "RetryStrategy" : {
+          "type" : "object",
+          "properties" : {
+            "MaximumRetryAttempts" : {
+              "type" : "integer",
+              "minimum" : 1,
+              "maximum" : 30
+            }
+          },
+          "required" : [ "MaximumRetryAttempts" ],
+          "additionalProperties" : false
+        },
+        "StaticHyperParameters" : {
+          "type" : "object",
+          "patternProperties" : {
+            ".*" : {
+              "type" : "string",
+              "minLength" : 0,
+              "maxLength" : 2500,
+              "pattern" : ".*"
+            }
+          },
+          "minProperties" : 0,
+          "maxProperties" : 100,
+          "additionalProperties" : false
+        },
+        "TuningObjective" : {
+          "type" : "object",
+          "properties" : {
+            "MetricName" : {
+              "type" : "string",
+              "pattern" : ".+",
+              "minLength" : 1,
+              "maxLength" : 255
+            },
+            "Type" : {
+              "type" : "string",
+              "enum" : [ "Maximize", "Minimize" ]
+            }
+          },
+          "required" : [ "MetricName", "Type" ],
+          "additionalProperties" : false
+        },
+        "VpcConfig" : {
+          "type" : "object",
+          "properties" : {
+            "SecurityGroupIds" : {
+              "type" : "array",
+              "items" : {
+                "type" : "string",
+                "pattern" : "^[-0-9a-zA-Z]+$",
+                "minLength" : 0,
+                "maxLength" : 32
+              },
+              "minItems" : 1,
+              "maxItems" : 5
+            },
+            "Subnets" : {
+              "type" : "array",
+              "items" : {
+                "type" : "string",
+                "pattern" : "^[-0-9a-zA-Z]+$",
+                "minLength" : 0,
+                "maxLength" : 32
+              },
+              "minItems" : 1,
+              "maxItems" : 16
+            }
+          },
+          "required" : [ "SecurityGroupIds", "Subnets" ],
+          "additionalProperties" : false
+        }
+      },
+      "required" : [ "AlgorithmSpecification", "OutputDataConfig", "RoleArn", "StoppingCondition" ],
+      "additionalProperties" : false
+    },
+    "HyperParameterTuningJobWarmStartConfig" : {
+      "type" : "object",
+      "properties" : {
+        "ParentHyperParameterTuningJobs" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "HyperParameterTuningJobName" : {
+                "type" : "string",
+                "description" : "The name of the parent hyperparameter tuning job",
+                "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$",
+                "minLength" : 1,
+                "maxLength" : 32
+              }
+            },
+            "additionalProperties" : false
+          },
+          "minItems" : 1,
+          "maxItems" : 5
+        },
+        "WarmStartType" : {
+          "type" : "string",
+          "enum" : [ "IdenticalDataAndAlgorithm", "TransferLearning" ]
+        }
+      },
+      "required" : [ "ParentHyperParameterTuningJobs", "WarmStartType" ],
+      "additionalProperties" : false
+    },
+    "Tag" : {
+      "type" : "object",
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "pattern" : "^[\\w\\s_.:/=+\\-@]*$",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "Value" : {
+          "type" : "string",
+          "pattern" : "^[\\w\\s_.:/=+\\-@]*$",
+          "minLength" : 0,
+          "maxLength" : 256
+        }
+      },
+      "required" : [ "Key", "Value" ],
+      "additionalProperties" : false
+    },
+    "Autotune" : {
+      "type" : "object",
+      "properties" : {
+        "Mode" : {
+          "type" : "string"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "FinalHyperParameterTuningJobObjectiveMetric" : {
+      "type" : "object",
+      "description" : "The final objective metric details",
+      "properties" : {
+        "MetricName" : {
+          "type" : "string",
+          "description" : "The name of the objective metric",
+          "pattern" : ".+",
+          "minLength" : 1,
+          "maxLength" : 255
+        },
+        "Value" : {
+          "type" : "number",
+          "description" : "The value of the objective metric"
+        },
+        "Type" : {
+          "type" : "string",
+          "description" : "Whether to minimize or maximize the objective metric",
+          "enum" : [ "Maximize", "Minimize" ]
+        }
+      },
+      "required" : [ "MetricName", "Value" ],
+      "additionalProperties" : false
+    },
+    "OverallBestTrainingJob" : {
+      "type" : "object",
+      "properties" : {
+        "CreationTime" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "TrainingJobArn" : {
+          "type" : "string",
+          "description" : "The Amazon Resource Name (ARN) of the training job",
+          "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+          "minLength" : 0,
+          "maxLength" : 256
+        },
+        "TrainingJobName" : {
+          "type" : "string",
+          "description" : "The name of the training job",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+          "minLength" : 1,
+          "maxLength" : 63
+        },
+        "TrainingJobStatus" : {
+          "type" : "string",
+          "description" : "The status of the training job",
+          "enum" : [ "InProgress", "Completed", "Failed", "Stopping", "Stopped" ]
+        },
+        "TunedHyperParameters" : {
+          "type" : "object",
+          "description" : "The hyperparameters for which you specified ranges to search",
+          "patternProperties" : {
+            ".*" : {
+              "type" : "string",
+              "minLength" : 0,
+              "maxLength" : 2500,
+              "pattern" : ".*"
+            }
+          },
+          "minProperties" : 0,
+          "maxProperties" : 100,
+          "additionalProperties" : false
+        },
+        "FailureReason" : {
+          "type" : "string",
+          "description" : "The reason that the training job failed",
+          "minLength" : 0,
+          "maxLength" : 1024
+        },
+        "FinalHyperParameterTuningJobObjectiveMetric" : {
+          "$ref" : "#/definitions/FinalHyperParameterTuningJobObjectiveMetric"
+        },
+        "ObjectiveStatus" : {
+          "type" : "string",
+          "description" : "The status of the objective metric",
+          "enum" : [ "Succeeded", "Pending", "Failed" ]
+        },
+        "TrainingEndTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The time when the training job ended"
+        },
+        "TrainingJobDefinitionName" : {
+          "type" : "string",
+          "description" : "The training job definition name",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}$",
+          "minLength" : 1,
+          "maxLength" : 64
+        },
+        "TrainingStartTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The date and time that the training job started"
+        },
+        "TuningJobName" : {
+          "type" : "string",
+          "description" : "The HyperParameter tuning job that launched the training job",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$",
+          "minLength" : 1,
+          "maxLength" : 32
+        }
+      },
+      "required" : [ "CreationTime", "TrainingJobArn", "TrainingJobName", "TrainingJobStatus", "TunedHyperParameters" ],
+      "additionalProperties" : false
+    },
+    "BestTrainingJob" : {
+      "type" : "object",
+      "properties" : {
+        "CreationTime" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "TrainingJobArn" : {
+          "type" : "string",
+          "description" : "The Amazon Resource Name (ARN) of the training job",
+          "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:training-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+          "minLength" : 0,
+          "maxLength" : 256
+        },
+        "TrainingJobName" : {
+          "type" : "string",
+          "description" : "The name of the training job",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+          "minLength" : 1,
+          "maxLength" : 63
+        },
+        "TrainingJobStatus" : {
+          "type" : "string",
+          "description" : "The status of the training job",
+          "enum" : [ "InProgress", "Completed", "Failed", "Stopping", "Stopped" ]
+        },
+        "TunedHyperParameters" : {
+          "type" : "object",
+          "description" : "The hyperparameters for which you specified ranges to search",
+          "patternProperties" : {
+            ".*" : {
+              "type" : "string",
+              "minLength" : 0,
+              "maxLength" : 2500,
+              "pattern" : ".*"
+            }
+          },
+          "minProperties" : 0,
+          "maxProperties" : 100,
+          "additionalProperties" : false
+        },
+        "FailureReason" : {
+          "type" : "string",
+          "description" : "The reason that the training job failed",
+          "minLength" : 0,
+          "maxLength" : 1024
+        },
+        "FinalHyperParameterTuningJobObjectiveMetric" : {
+          "$ref" : "#/definitions/FinalHyperParameterTuningJobObjectiveMetric"
+        },
+        "ObjectiveStatus" : {
+          "type" : "string",
+          "description" : "The status of the objective metric",
+          "enum" : [ "Succeeded", "Pending", "Failed" ]
+        },
+        "TrainingEndTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The time when the training job ended"
+        },
+        "TrainingJobDefinitionName" : {
+          "type" : "string",
+          "description" : "The training job definition name",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}$",
+          "minLength" : 1,
+          "maxLength" : 64
+        },
+        "TrainingStartTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The date and time that the training job started"
+        },
+        "TuningJobName" : {
+          "type" : "string",
+          "description" : "The HyperParameter tuning job that launched the training job",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$",
+          "minLength" : 1,
+          "maxLength" : 32
+        }
+      },
+      "required" : [ "CreationTime", "TrainingJobArn", "TrainingJobName", "TrainingJobStatus", "TunedHyperParameters" ],
+      "additionalProperties" : false
+    },
+    "HyperParameterTuningJobConsumedResources" : {
+      "type" : "object",
+      "properties" : {
+        "RuntimeInSeconds" : {
+          "type" : "number"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "ObjectiveStatusCounters" : {
+      "type" : "object",
+      "properties" : {
+        "Failed" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "Pending" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "Succeeded" : {
+          "type" : "integer",
+          "minimum" : 0
+        }
+      },
+      "additionalProperties" : false
+    },
+    "TrainingJobStatusCounters" : {
+      "type" : "object",
+      "properties" : {
+        "Completed" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "InProgress" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "NonRetryableError" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "RetryableError" : {
+          "type" : "integer",
+          "minimum" : 0
+        },
+        "Stopped" : {
+          "type" : "integer",
+          "minimum" : 0
+        }
+      },
+      "additionalProperties" : false
+    },
+    "TuningJobCompletionDetails" : {
+      "type" : "object",
+      "properties" : {
+        "ConvergenceDetectedTime" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "NumberOfTrainingJobsObjectiveNotImproving" : {
+          "type" : "integer"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "HyperParameterTuningJobSummary" : {
+      "type" : "object",
+      "description" : "Summary information about the hyperparameter tuning job",
+      "properties" : {
+        "CreationTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The date and time that the tuning job was created"
+        },
+        "HyperParameterTuningJobArn" : {
+          "type" : "string",
+          "description" : "The Amazon Resource Name (ARN) of the tuning job",
+          "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:hyper-parameter-tuning-job/.*$",
+          "minLength" : 0,
+          "maxLength" : 256
+        },
+        "HyperParameterTuningJobName" : {
+          "type" : "string",
+          "description" : "The name of the tuning job",
+          "pattern" : "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$",
+          "minLength" : 1,
+          "maxLength" : 32
+        },
+        "HyperParameterTuningJobStatus" : {
+          "type" : "string",
+          "description" : "The status of the tuning job",
+          "enum" : [ "Completed", "InProgress", "Failed", "Stopped", "Stopping", "Deleting", "DeleteFailed" ]
+        },
+        "ObjectiveStatusCounters" : {
+          "$ref" : "#/definitions/ObjectiveStatusCounters"
+        },
+        "Strategy" : {
+          "type" : "string",
+          "description" : "The search strategy for hyperparameter tuning",
+          "enum" : [ "Bayesian", "Random", "Hyperband", "Grid" ]
+        },
+        "TrainingJobStatusCounters" : {
+          "$ref" : "#/definitions/TrainingJobStatusCounters"
+        },
+        "HyperParameterTuningEndTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The date and time that the tuning job ended"
+        },
+        "LastModifiedTime" : {
+          "type" : "string",
+          "format" : "date-time",
+          "description" : "The date and time that the tuning job was modified"
+        },
+        "ResourceLimits" : {
+          "$ref" : "#/definitions/ResourceLimits"
+        }
+      },
+      "required" : [ "CreationTime", "HyperParameterTuningJobArn", "HyperParameterTuningJobName", "HyperParameterTuningJobStatus", "ObjectiveStatusCounters", "Strategy", "TrainingJobStatusCounters" ],
+      "additionalProperties" : false
+    }
+  },
+  "properties" : {
+    "Autotune" : {
+      "$ref" : "#/definitions/Autotune"
+    },
+    "HyperParameterTuningJobConfig" : {
+      "$ref" : "#/definitions/HyperParameterTuningJobConfig"
+    },
+    "HyperParameterTuningJobName" : {
+      "type" : "string",
+      "pattern" : "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}",
+      "minLength" : 1,
+      "maxLength" : 32
+    },
+    "Tags" : {
+      "type" : "array",
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      },
+      "maxItems" : 50
+    },
+    "HyperParameterTuningJobArn" : {
+      "type" : "string",
+      "pattern" : "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:hyper-parameter-tuning-job/.*$",
+      "minLength" : 0,
+      "maxLength" : 256
+    },
+    "TrainingJobDefinition" : {
+      "$ref" : "#/definitions/TrainingJobDefinition"
+    },
+    "TrainingJobDefinitions" : {
+      "type" : "array",
+      "items" : {
+        "$ref" : "#/definitions/TrainingJobDefinition"
+      },
+      "minItems" : 1,
+      "maxItems" : 10
+    },
+    "WarmStartConfig" : {
+      "$ref" : "#/definitions/HyperParameterTuningJobWarmStartConfig"
+    },
+    "BestTrainingJob" : {
+      "$ref" : "#/definitions/BestTrainingJob"
+    },
+    "ConsumedResources" : {
+      "$ref" : "#/definitions/HyperParameterTuningJobConsumedResources"
+    },
+    "CreationTime" : {
+      "type" : "string",
+      "format" : "date-time"
+    },
+    "FailureReason" : {
+      "type" : "string",
+      "minLength" : 0,
+      "maxLength" : 1024
+    },
+    "HyperParameterTuningEndTime" : {
+      "type" : "string",
+      "format" : "date-time"
+    },
+    "HyperParameterTuningJobStatus" : {
+      "type" : "string",
+      "enum" : [ "Completed", "InProgress", "Failed", "Stopped", "Stopping", "Deleting", "DeleteFailed" ]
+    },
+    "LastModifiedTime" : {
+      "type" : "string",
+      "format" : "date-time"
+    },
+    "ObjectiveStatusCounters" : {
+      "$ref" : "#/definitions/ObjectiveStatusCounters"
+    },
+    "OverallBestTrainingJob" : {
+      "$ref" : "#/definitions/OverallBestTrainingJob"
+    },
+    "TrainingJobStatusCounters" : {
+      "$ref" : "#/definitions/TrainingJobStatusCounters"
+    },
+    "TuningJobCompletionDetails" : {
+      "$ref" : "#/definitions/TuningJobCompletionDetails"
+    },
+    "CreationTimeAfter" : {
+      "type" : "string",
+      "format" : "date-time"
+    },
+    "CreationTimeBefore" : {
+      "type" : "string",
+      "format" : "date-time"
+    },
+    "LastModifiedTimeAfter" : {
+      "type" : "string",
+      "format" : "date-time",
+      "description" : "Filter for jobs modified after this time"
+    },
+    "LastModifiedTimeBefore" : {
+      "type" : "string",
+      "format" : "date-time",
+      "description" : "Filter for jobs modified before this time"
+    },
+    "MaxResults" : {
+      "type" : "integer",
+      "description" : "Maximum number of tuning jobs to return",
+      "minimum" : 1,
+      "maximum" : 100,
+      "default" : 10
+    },
+    "NameContains" : {
+      "type" : "string",
+      "description" : "String filter for tuning job names",
+      "pattern" : "^[a-zA-Z0-9\\-]+$",
+      "minLength" : 0,
+      "maxLength" : 63
+    },
+    "NextToken" : {
+      "type" : "string",
+      "description" : "Token for the next set of results",
+      "pattern" : ".*",
+      "minLength" : 0,
+      "maxLength" : 8192
+    },
+    "SortBy" : {
+      "type" : "string",
+      "description" : "Field to sort results by",
+      "enum" : [ "Name", "Status", "CreationTime" ],
+      "default" : "Name"
+    },
+    "SortOrder" : {
+      "type" : "string",
+      "description" : "Sort order for results",
+      "enum" : [ "Ascending", "Descending" ],
+      "default" : "Ascending"
+    },
+    "StatusEquals" : {
+      "type" : "string",
+      "description" : "Filter for jobs with specific status",
+      "enum" : [ "Completed", "InProgress", "Failed", "Stopped", "Stopping", "Deleting", "DeleteFailed" ]
+    },
+    "Strategy" : {
+      "type" : "string",
+      "description" : "The search strategy for hyperparameter tuning",
+      "enum" : [ "Bayesian", "Random", "Hyperband", "Grid" ]
+    },
+    "ResourceLimits" : {
+      "$ref" : "#/definitions/ResourceLimits"
+    },
+    "HyperParameterTuningJobSummaries" : {
+      "type" : "array",
+      "description" : "List of hyperparameter tuning job summaries",
+      "items" : {
+        "$ref" : "#/definitions/HyperParameterTuningJobSummary"
+      }
+    }
+  },
+  "additionalProperties" : false,
+  "required" : [ "HyperParameterTuningJobConfig", "HyperParameterTuningJobName" ],
+  "readOnlyProperties" : [ "/properties/HyperParameterTuningJobArn", "/properties/CreationTime", "/properties/LastModifiedTime", "/properties/HyperParameterTuningJobStatus", "/properties/FailureReason", "/properties/HyperParameterTuningEndTime", "/properties/ObjectiveStatusCounters", "/properties/TrainingJobStatusCounters" ],
+  "writeOnlyProperties" : [ "/properties/Autotune/Mode", "/properties/HyperParameterTuningJobConfig", "/properties/Tags/*/Key", "/properties/Tags/*/Value", "/properties/TrainingJobDefinitions", "/properties/HyperParameterTuningJobSummaries", "/properties/TrainingJobDefinition", "/properties/ConsumedResources", "/properties/ResourceLimits", "/properties/NextToken", "/properties/StatusEquals", "/properties/WarmStartConfig", "/properties/ParentHyperParameterTuningJobs", "/properties/CreationTimeBefore", "/properties/CreationTimeAfter", "/properties/LastModifiedTimeBefore", "/properties/NameContains", "/properties/SortOrder", "/properties/MaxResults", "/properties/Strategy", "/properties/SortBy", "/properties/LastModifiedTimeAfter", "/properties/OverallBestTrainingJob", "/properties/BestTrainingJob", "/properties/TuningJobCompletionDetails" ],
+  "createOnlyProperties" : [ "/properties/HyperParameterTuningJobName", "/properties/TrainingJobDefinition", "/properties/TrainingJobDefinitions", "/properties/WarmStartConfig" ],
+  "primaryIdentifier" : [ "/properties/HyperParameterTuningJobArn" ],
+  "handlers" : {
+    "create" : {
+      "permissions" : [ ]
+    },
+    "read" : {
+      "permissions" : [ "sageMaker:DescribeHyperParameterTuningJob", "sageMaker:StopHyperParameterTuningJob", "sagemaker:ListTags", "sagemaker:AddTags" ]
+    },
+    "update" : {
+      "permissions" : [ ]
+    },
+    "delete" : {
+      "permissions" : [ ]
+    },
+    "list" : {
+      "permissions" : [ "sageMaker:ListHyperParameterTuningJobs" ]
+    }
+  },
+  "tagging" : {
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "sagemaker:AddTags", "sagemaker:DeleteTags", "sagemaker:ListTags" ]
+  }
+}
