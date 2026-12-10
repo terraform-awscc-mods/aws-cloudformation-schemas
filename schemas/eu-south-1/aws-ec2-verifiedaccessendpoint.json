@@ -333,7 +333,7 @@
       "timeoutInMinutes" : 600
     },
     "read" : {
-      "permissions" : [ "ec2:DescribeVerifiedAccessEndpoints", "ec2:GetVerifiedAccessEndpointPolicy", "ec2:DescribeTags", "kms:DescribeKey", "kms:Decrypt", "kms:GenerateDataKey" ]
+      "permissions" : [ "ec2:DescribeVerifiedAccessEndpoints", "ec2:GetVerifiedAccessEndpointPolicy", "ec2:DescribeTags", "kms:DescribeKey", "kms:Decrypt" ]
     },
     "update" : {
       "permissions" : [ "ec2:ModifyVerifiedAccessEndpoint", "ec2:ModifyVerifiedAccessEndpointPolicy", "ec2:DescribeVerifiedAccessEndpoints", "ec2:GetVerifiedAccessEndpointPolicy", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:DescribeNetworkInterfaces", "ec2:DescribeVpcs", "ec2:DescribeTags", "ec2:DeleteTags", "ec2:CreateTags", "elasticloadbalancing:DescribeLoadBalancers", "elasticloadbalancing:DescribeListeners", "elasticloadbalancing:DescribeListenerCertificates", "kms:DescribeKey", "kms:GenerateDataKey", "kms:RetireGrant", "kms:CreateGrant", "kms:Decrypt", "rds:DescribeDbInstances", "rds:DescribeDbProxies", "rds:DescribeDbClusters" ],
@@ -344,7 +344,7 @@
       "timeoutInMinutes" : 60
     },
     "list" : {
-      "permissions" : [ "ec2:DescribeVerifiedAccessEndpoints", "ec2:GetVerifiedAccessEndpointPolicy", "ec2:DescribeTags", "kms:DescribeKey", "kms:Decrypt", "kms:GenerateDataKey" ]
+      "permissions" : [ "ec2:DescribeVerifiedAccessEndpoints", "ec2:GetVerifiedAccessEndpointPolicy", "ec2:DescribeTags", "kms:DescribeKey", "kms:Decrypt" ]
     }
   }
 }

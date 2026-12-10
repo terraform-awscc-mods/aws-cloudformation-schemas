@@ -7,7 +7,7 @@
       "properties" : {
         "CustomInstructionsString" : {
           "type" : "string",
-          "maxLength" : 5000,
+          "maxLength" : 50000,
           "minLength" : 0
         }
       },
