@@ -126,6 +126,7 @@
   "additionalProperties" : false,
   "handlers" : {
     "create" : {
+      "timeoutInMinutes" : 360,
       "permissions" : [ "route53resolver:CreateFirewallDomainList", "route53resolver:GetFirewallDomainList", "route53resolver:ImportFirewallDomains", "route53resolver:UpdateFirewallDomains", "route53resolver:TagResource", "route53resolver:ListTagsForResource" ]
     },
     "list" : {
@@ -138,6 +139,7 @@
       "permissions" : [ "route53resolver:GetFirewallDomainList", "route53resolver:DeleteFirewallDomainList", "route53resolver:UntagResource", "route53resolver:ListTagsForResource" ]
     },
     "update" : {
+      "timeoutInMinutes" : 360,
       "permissions" : [ "route53resolver:GetFirewallDomainList", "route53resolver:ImportFirewallDomains", "route53resolver:UpdateFirewallDomains", "route53resolver:TagResource", "route53resolver:UntagResource", "route53resolver:ListTagsForResource" ]
     }
   }

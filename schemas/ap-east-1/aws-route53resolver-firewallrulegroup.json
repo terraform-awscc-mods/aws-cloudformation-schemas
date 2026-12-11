@@ -295,6 +295,7 @@
   "additionalProperties" : false,
   "handlers" : {
     "create" : {
+      "timeoutInMinutes" : 360,
       "permissions" : [ "route53resolver:CreateFirewallRuleGroup", "route53resolver:GetFirewallRuleGroup", "route53resolver:ListFirewallRules", "route53resolver:GetFirewallDomainList", "route53resolver:CreateFirewallRule", "route53resolver:DeleteFirewallRule", "route53resolver:TagResource", "route53resolver:ListTagsForResource" ]
     },
     "read" : {
@@ -307,6 +308,7 @@
       "permissions" : [ "route53resolver:GetFirewallRuleGroup", "route53resolver:DeleteFirewallRuleGroup", "route53resolver:ListFirewallRules", "route53resolver:DeleteFirewallRule", "route53resolver:UntagResource", "route53resolver:ListTagsForResource" ]
     },
     "update" : {
+      "timeoutInMinutes" : 360,
       "permissions" : [ "route53resolver:GetFirewallRuleGroup", "route53resolver:ListFirewallRules", "route53resolver:GetFirewallDomainList", "route53resolver:CreateFirewallRule", "route53resolver:UpdateFirewallRule", "route53resolver:DeleteFirewallRule", "route53resolver:TagResource", "route53resolver:UntagResource", "route53resolver:ListTagsForResource" ]
     }
   }
