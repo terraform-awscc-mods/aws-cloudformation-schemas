@@ -77,5 +77,8 @@
     "delete" : {
       "permissions" : [ "rds:DeleteDBSubnetGroup" ]
     }
+  },
+  "propertyTransform" : {
+    "/properties/DBSubnetGroupName" : "$lowercase(DBSubnetGroupName)"
   }
 }

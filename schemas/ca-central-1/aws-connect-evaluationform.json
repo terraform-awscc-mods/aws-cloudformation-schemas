@@ -691,7 +691,7 @@
         "SourceType" : {
           "description" : "The automation answer source type.",
           "type" : "string",
-          "enum" : [ "CONTACT_LENS_DATA", "GEN_AI" ]
+          "enum" : [ "CONTACT_LENS_DATA", "GEN_AI", "CONDITION" ]
         }
       },
       "required" : [ "SourceType" ]

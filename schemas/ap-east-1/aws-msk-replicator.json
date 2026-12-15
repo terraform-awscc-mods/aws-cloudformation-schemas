@@ -112,7 +112,7 @@
           "type" : "array",
           "uniqueItems" : true,
           "insertionOrder" : false,
-          "minItems" : 1,
+          "minItems" : 0,
           "maxItems" : 100,
           "items" : {
             "type" : "string",
@@ -196,7 +196,7 @@
           "type" : "array",
           "uniqueItems" : true,
           "insertionOrder" : false,
-          "minItems" : 1,
+          "minItems" : 0,
           "maxItems" : 100,
           "items" : {
             "type" : "string",
