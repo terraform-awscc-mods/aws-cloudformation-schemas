@@ -61,6 +61,21 @@
         }
       },
       "additionalProperties" : false
+    },
+    "MasterEndpoint" : {
+      "description" : "The master endpoint of the database.",
+      "type" : "object",
+      "properties" : {
+        "Address" : {
+          "type" : "string",
+          "description" : "The address of the database's master endpoint."
+        },
+        "Port" : {
+          "type" : "string",
+          "description" : "The port of the database's master endpoint."
+        }
+      },
+      "additionalProperties" : false
     }
   },
   "properties" : {
@@ -151,11 +166,15 @@
       "items" : {
         "$ref" : "#/definitions/Tag"
       }
+    },
+    "MasterEndpoint" : {
+      "$ref" : "#/definitions/MasterEndpoint",
+      "description" : "The master endpoint (address and port) of the database."
     }
   },
   "additionalProperties" : false,
   "required" : [ "RelationalDatabaseName", "RelationalDatabaseBlueprintId", "RelationalDatabaseBundleId", "MasterDatabaseName", "MasterUsername" ],
-  "readOnlyProperties" : [ "/properties/DatabaseArn" ],
+  "readOnlyProperties" : [ "/properties/DatabaseArn", "/properties/MasterEndpoint", "/properties/MasterEndpoint/Address", "/properties/MasterEndpoint/Port" ],
   "writeOnlyProperties" : [ "/properties/MasterUserPassword", "/properties/RelationalDatabaseParameters", "/properties/RotateMasterUserPassword" ],
   "primaryIdentifier" : [ "/properties/RelationalDatabaseName" ],
   "createOnlyProperties" : [ "/properties/RelationalDatabaseName", "/properties/AvailabilityZone", "/properties/RelationalDatabaseBlueprintId", "/properties/RelationalDatabaseBundleId", "/properties/MasterDatabaseName", "/properties/MasterUsername" ],
