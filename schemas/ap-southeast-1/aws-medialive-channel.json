@@ -39,6 +39,9 @@
     "Maintenance" : {
       "$ref" : "#/definitions/MaintenanceCreateSettings"
     },
+    "JpegXsInputSpecification" : {
+      "$ref" : "#/definitions/JpegXsInputSpecification"
+    },
     "LogLevel" : {
       "type" : "string"
     },
@@ -393,6 +396,21 @@
         }
       }
     },
+    "JpegXsInputSpecification" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Codec" : {
+          "type" : "string"
+        },
+        "MaximumBitrate" : {
+          "type" : "string"
+        },
+        "Resolution" : {
+          "type" : "string"
+        }
+      }
+    },
     "KeyProviderSettings" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -565,6 +583,9 @@
         "Scte27SourceSettings" : {
           "$ref" : "#/definitions/Scte27DvbSubSourceSettings"
         },
+        "WebvttSourceSettings" : {
+          "$ref" : "#/definitions/WebvttSourceSettings"
+        },
         "AribSourceSettings" : {
           "$ref" : "#/definitions/EmptyConfigurationSettings"
         },
@@ -703,6 +724,9 @@
       "properties" : {
         "WatermarkIdLength" : {
           "type" : "string"
+        },
+        "VmaskProfile" : {
+          "$ref" : "#/definitions/AbWatermarkingVmaskProfile"
         },
         "AdditionalDestinationsAlternateDestinations" : {
           "type" : "array",
@@ -1560,6 +1584,9 @@
       "type" : "object",
       "additionalProperties" : false,
       "properties" : {
+        "DolbyVision84Settings" : {
+          "$ref" : "#/definitions/DolbyVision84Settings"
+        },
         "Rec601Settings" : {
           "$ref" : "#/definitions/EmptyConfigurationSettings"
         },
@@ -2290,6 +2317,36 @@
         }
       }
     },
+    "AbWatermarkingVmaskProfile" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "InitialOffset" : {
+          "type" : "integer"
+        },
+        "FrequencyMode" : {
+          "type" : "string"
+        },
+        "Preset" : {
+          "type" : "string"
+        },
+        "SceneCut" : {
+          "type" : "number"
+        },
+        "EmbeddingFrequency" : {
+          "type" : "number"
+        },
+        "PsnrLf" : {
+          "type" : "number"
+        },
+        "PsnrHf" : {
+          "type" : "number"
+        },
+        "Strength" : {
+          "type" : "number"
+        }
+      }
+    },
     "RemixSettings" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -2539,6 +2596,18 @@
         }
       }
     },
+    "WebvttSourceSettings" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "GroupId" : {
+          "type" : "string"
+        },
+        "Name" : {
+          "type" : "string"
+        }
+      }
+    },
     "PrimaryChannelSettings" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -2649,6 +2718,10 @@
           "$ref" : "#/definitions/MediaPackageV2DestinationSettings"
         }
       }
+    },
+    "DolbyVision84Settings" : {
+      "type" : "object",
+      "additionalProperties" : false
     },
     "Av1ColorSpaceSettings" : {
       "type" : "object",
@@ -3412,6 +3485,22 @@
         }
       }
     },
+    "MotionGraphicsOverlay" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "VideoDescriptionNames" : {
+          "type" : "array",
+          "uniqueItems" : false,
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "Name" : {
+          "type" : "string"
+        }
+      }
+    },
     "FollowerChannelSettings" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -3656,8 +3745,14 @@
       "type" : "object",
       "additionalProperties" : false,
       "properties" : {
+        "InitialOffset" : {
+          "type" : "integer"
+        },
         "TargetPsnr" : {
           "type" : "number"
+        },
+        "FrequencyMode" : {
+          "type" : "string"
         },
         "SceneCut" : {
           "type" : "number"
@@ -3797,6 +3892,13 @@
       "properties" : {
         "MotionGraphicsSettings" : {
           "$ref" : "#/definitions/MotionGraphicsSettings"
+        },
+        "MotionGraphicsOverlays" : {
+          "type" : "array",
+          "uniqueItems" : false,
+          "items" : {
+            "$ref" : "#/definitions/MotionGraphicsOverlay"
+          }
         },
         "MotionGraphicsInsertion" : {
           "type" : "string"
@@ -3969,10 +4071,16 @@
       "type" : "object",
       "additionalProperties" : false,
       "properties" : {
+        "StyleControl" : {
+          "type" : "string"
+        },
         "Position" : {
           "$ref" : "#/definitions/EmbeddedCaptionPositionSettings"
         },
-        "StyleControl" : {
+        "CaptionServiceChannel" : {
+          "type" : "integer"
+        },
+        "EmbeddedMode" : {
           "type" : "string"
         }
       }
