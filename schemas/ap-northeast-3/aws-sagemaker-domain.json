@@ -298,9 +298,9 @@
         },
         "SageMakerImageVersionArn" : {
           "type" : "string",
-          "description" : "The Amazon Resource Name (ARN) of the image version created on the instance.",
+          "description" : "The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.",
           "maxLength" : 256,
-          "pattern" : "^arn:aws(-[\\w]+)*:sagemaker:.+:[0-9]{12}:image-version/[a-z0-9]([-.]?[a-z0-9])*/[0-9]+$"
+          "pattern" : "^(arn:aws(-[\\w]+)*:sagemaker:.+:[0-9]{12}:image-version/[a-z0-9]([-.]?[a-z0-9])*/[0-9]+|None)$"
         },
         "LifecycleConfigArn" : {
           "type" : "string",
