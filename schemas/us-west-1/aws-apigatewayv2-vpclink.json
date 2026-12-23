@@ -50,7 +50,7 @@
     "tagUpdatable" : true,
     "cloudFormationSystemTags" : true,
     "tagProperty" : "/properties/Tags",
-    "permissions" : [ "apigateway:GET", "apigateway:PUT", "apigateway:PATCH", "apigateway:DELETE" ]
+    "permissions" : [ "apigateway:GET", "apigateway:PATCH", "apigateway:DELETE", "apigateway:TagResource", "apigateway:unTagResource" ]
   },
   "handlers" : {
     "create" : {

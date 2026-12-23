@@ -11,30 +11,35 @@
     },
     "ProductId" : {
       "type" : "string",
-      "description" : "The product identifier.",
+      "description" : "The identifier of the product.",
       "pattern" : "^[a-z0-9]+$",
       "minLength" : 10,
       "maxLength" : 30
     },
     "DisplayName" : {
       "type" : "string",
-      "description" : "The display name of the product.",
+      "description" : "The name of the product, from 1 to 255 characters.",
       "minLength" : 1,
       "maxLength" : 255
     },
     "Description" : {
       "type" : "string",
-      "description" : "A description of the product.",
+      "description" : "A description of the product, up to 1024 characters.",
       "minLength" : 0,
       "maxLength" : 1024
     },
     "ApiSelectionConfiguration" : {
-      "description" : "Configuration controlling how APIs are selected for the product.",
+      "description" : "How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.",
       "$ref" : "#/definitions/ApiSelectionConfiguration"
+    },
+    "Status" : {
+      "type" : "string",
+      "description" : "Whether the product's member APIs match its ApiSelectionConfiguration.",
+      "enum" : [ "ACTIVE", "IN_PROGRESS", "FAILED" ]
     },
     "UpdatedAt" : {
       "type" : "string",
-      "description" : "The timestamp when the product was last modified.",
+      "description" : "When the resource was last updated.",
       "format" : "date-time"
     },
     "Tags" : {
@@ -49,17 +54,52 @@
   },
   "definitions" : {
     "ApiSelectionConfiguration" : {
-      "description" : "Configuration controlling how APIs are selected for the product.",
+      "description" : "How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.",
       "type" : "object",
       "additionalProperties" : false,
       "properties" : {
         "ApiSelectionMode" : {
           "type" : "string",
           "description" : "The mode used to select APIs for the product.",
-          "enum" : [ "CUSTOM" ]
+          "enum" : [ "CUSTOM", "RULE_BASED" ]
+        },
+        "RuleFilters" : {
+          "type" : "array",
+          "description" : "The filters that select the product's Managed APIs.",
+          "minItems" : 1,
+          "maxItems" : 6,
+          "insertionOrder" : false,
+          "items" : {
+            "$ref" : "#/definitions/RuleFilter"
+          }
         }
       },
       "required" : [ "ApiSelectionMode" ]
+    },
+    "RuleFilter" : {
+      "description" : "A filter that selects Managed APIs by one attribute.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "description" : "The Managed API attribute to match on.",
+          "enum" : [ "RESOURCE_ARN", "HOST", "METHOD", "PATH", "PORT", "ACCOUNT" ]
+        },
+        "Values" : {
+          "type" : "array",
+          "description" : "The values to match. The filter matches when the attribute equals any of them.",
+          "minItems" : 1,
+          "insertionOrder" : false,
+          "items" : {
+            "type" : "string",
+            "minLength" : 1,
+            "maxLength" : 4096,
+            "pattern" : "^\\S+$"
+          }
+        }
+      },
+      "required" : [ "Key", "Values" ]
     },
     "Tag" : {
       "description" : "A key-value pair to associate with a resource.",
@@ -82,7 +122,8 @@
   },
   "additionalProperties" : false,
   "required" : [ "DisplayName" ],
-  "readOnlyProperties" : [ "/properties/ProductArn", "/properties/ProductId", "/properties/UpdatedAt" ],
+  "readOnlyProperties" : [ "/properties/ProductArn", "/properties/ProductId", "/properties/Status", "/properties/UpdatedAt" ],
+  "createOnlyProperties" : [ "/properties/ApiSelectionConfiguration/ApiSelectionMode" ],
   "primaryIdentifier" : [ "/properties/ProductArn" ],
   "additionalIdentifiers" : [ [ "/properties/ProductId" ] ],
   "handlers" : {
