@@ -8,7 +8,7 @@
   },
   "handlers" : {
     "read" : {
-      "permissions" : [ ]
+      "permissions" : [ "ecs:DescribeServices" ]
     },
     "create" : {
       "permissions" : [ "ecs:DescribeTaskSets", "ecs:UpdateServicePrimaryTaskSet" ]

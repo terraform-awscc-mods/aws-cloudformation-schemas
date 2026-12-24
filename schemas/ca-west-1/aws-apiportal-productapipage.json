@@ -1,0 +1,247 @@
+{
+  "typeName" : "AWS::APIPortal::ProductApiPage",
+  "description" : "Resource Type definition for AWS::APIPortal::ProductApiPage. Per-API documentation page attached to an AWS::APIPortal::Product.",
+  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-apiportal.git",
+  "properties" : {
+    "ProductApiPageArn" : {
+      "type" : "string",
+      "description" : "The ARN of the API page.",
+      "minLength" : 20,
+      "maxLength" : 2048
+    },
+    "ProductApiPageId" : {
+      "type" : "string",
+      "description" : "The identifier of the API page.",
+      "pattern" : "^[a-z0-9]+$",
+      "minLength" : 10,
+      "maxLength" : 30
+    },
+    "ProductId" : {
+      "type" : "string",
+      "description" : "The identifier of the product.",
+      "pattern" : "^[a-z0-9]+$",
+      "minLength" : 10,
+      "maxLength" : 30
+    },
+    "ManagedApiId" : {
+      "type" : "string",
+      "description" : "The identifier of the Managed API.",
+      "minLength" : 10,
+      "maxLength" : 30,
+      "pattern" : "^[a-z0-9]+$"
+    },
+    "ApiId" : {
+      "description" : "The API the page documents.",
+      "$ref" : "#/definitions/ApiId"
+    },
+    "DisplayContent" : {
+      "description" : "The content shown on the page.",
+      "$ref" : "#/definitions/DisplayContent"
+    },
+    "TryItState" : {
+      "type" : "string",
+      "description" : "Whether Try-It is enabled on the page.",
+      "enum" : [ "ENABLED", "DISABLED" ]
+    },
+    "Status" : {
+      "type" : "string",
+      "description" : "The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.",
+      "enum" : [ "AVAILABLE", "IN_PROGRESS", "FAILED" ]
+    },
+    "StatusException" : {
+      "$ref" : "#/definitions/StatusException"
+    },
+    "UpdatedAt" : {
+      "type" : "string",
+      "description" : "When the resource was last updated.",
+      "format" : "date-time"
+    },
+    "Tags" : {
+      "type" : "array",
+      "description" : "The tags associated with the product API page.",
+      "uniqueItems" : false,
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      }
+    }
+  },
+  "definitions" : {
+    "Tag" : {
+      "description" : "A key-value pair to associate with a resource.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "Value" : {
+          "type" : "string",
+          "minLength" : 0,
+          "maxLength" : 256
+        }
+      },
+      "required" : [ "Key", "Value" ]
+    },
+    "ApiId" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "Identifies the API an API page documents.",
+      "properties" : {
+        "IdentifierParts" : {
+          "description" : "The resource, method, and path that identify the API.",
+          "$ref" : "#/definitions/IdentifierParts"
+        }
+      },
+      "required" : [ "IdentifierParts" ]
+    },
+    "IdentifierParts" : {
+      "type" : "object",
+      "description" : "The parts that together identify an API.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Path" : {
+          "type" : "string",
+          "description" : "The request path of the API.",
+          "minLength" : 1,
+          "maxLength" : 4096
+        },
+        "Method" : {
+          "type" : "string",
+          "description" : "The HTTP method of the API.",
+          "minLength" : 1,
+          "maxLength" : 20
+        },
+        "ResourceArn" : {
+          "type" : "string",
+          "description" : "The ARN of the resource that serves the API.",
+          "minLength" : 20,
+          "maxLength" : 2048
+        }
+      },
+      "required" : [ "Path", "Method", "ResourceArn" ]
+    },
+    "DisplayContent" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "The content shown on the page.",
+      "properties" : {
+        "Overrides" : {
+          "description" : "Replace the generated content with your own.",
+          "$ref" : "#/definitions/DisplayContentOverrides"
+        },
+        "None" : {
+          "description" : "Use the content generated from the Managed API.",
+          "$ref" : "#/definitions/None"
+        },
+        "ApiUrl" : {
+          "type" : "string",
+          "description" : "The invoke URL shown on the page and used by Try-It.",
+          "minLength" : 1,
+          "maxLength" : 1024
+        },
+        "OperationName" : {
+          "type" : "string",
+          "description" : "The operation name shown as the page title.",
+          "minLength" : 1,
+          "maxLength" : 255
+        },
+        "Body" : {
+          "type" : "string",
+          "description" : "The Markdown body of the page. Absent while the page is IN_PROGRESS.",
+          "minLength" : 1,
+          "maxLength" : 32768
+        }
+      }
+    },
+    "DisplayContentOverrides" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "Content that replaces the defaults generated for an API page.",
+      "properties" : {
+        "ApiUrl" : {
+          "type" : "string",
+          "description" : "The invoke URL shown on the page and used by Try-It.",
+          "minLength" : 1,
+          "maxLength" : 1024
+        },
+        "OperationName" : {
+          "type" : "string",
+          "description" : "The operation name shown as the page title, from 1 to 255 characters.",
+          "minLength" : 1,
+          "maxLength" : 255
+        },
+        "Body" : {
+          "type" : "string",
+          "description" : "Override for the documentation body.",
+          "minLength" : 1,
+          "maxLength" : 32768
+        }
+      }
+    },
+    "None" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "Marker selecting the default service-rendered content with no overrides."
+    },
+    "StatusException" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "Reported when Status is FAILED.",
+      "properties" : {
+        "Exception" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 256
+        },
+        "Message" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 2048
+        }
+      }
+    }
+  },
+  "additionalProperties" : false,
+  "required" : [ "ProductId" ],
+  "createOnlyProperties" : [ "/properties/ProductId", "/properties/ManagedApiId" ],
+  "readOnlyProperties" : [ "/properties/ProductApiPageArn", "/properties/ProductApiPageId", "/properties/ApiId", "/properties/Status", "/properties/StatusException", "/properties/StatusException/Exception", "/properties/StatusException/Message", "/properties/DisplayContent/ApiUrl", "/properties/DisplayContent/OperationName", "/properties/DisplayContent/Body", "/properties/UpdatedAt" ],
+  "writeOnlyProperties" : [ "/properties/ManagedApiId", "/properties/DisplayContent/Overrides", "/properties/DisplayContent/None" ],
+  "primaryIdentifier" : [ "/properties/ProductApiPageArn" ],
+  "additionalIdentifiers" : [ [ "/properties/ProductId", "/properties/ProductApiPageId" ] ],
+  "tagging" : {
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "apiportal:TagResource", "apiportal:UntagResource", "apiportal:GetProductApiPage" ]
+  },
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "apiportal:CreateProductApiPage", "apiportal:GetProductApiPage", "apiportal:GetManagedApi", "apiportal:ListProductApiPages", "apiportal:TagResource" ]
+    },
+    "read" : {
+      "permissions" : [ "apiportal:GetProductApiPage" ]
+    },
+    "update" : {
+      "permissions" : [ "apiportal:UpdateProductApiPage", "apiportal:GetProductApiPage", "apiportal:TagResource", "apiportal:UntagResource" ]
+    },
+    "delete" : {
+      "permissions" : [ "apiportal:DeleteProductApiPage", "apiportal:GetProductApiPage" ]
+    },
+    "list" : {
+      "handlerSchema" : {
+        "properties" : {
+          "ProductId" : {
+            "$ref" : "resource-schema.json#/properties/ProductId"
+          }
+        },
+        "required" : [ "ProductId" ]
+      },
+      "permissions" : [ "apiportal:ListProductApiPages" ]
+    }
+  }
+}

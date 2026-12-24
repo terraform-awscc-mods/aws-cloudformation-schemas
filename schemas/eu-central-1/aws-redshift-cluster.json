@@ -8,7 +8,7 @@
     "cloudFormationSystemTags" : true
   },
   "typeName" : "AWS::Redshift::Cluster",
-  "readOnlyProperties" : [ "/properties/DeferMaintenanceIdentifier", "/properties/Endpoint/Port", "/properties/Endpoint/Address", "/properties/ClusterNamespaceArn", "/properties/MasterPasswordSecretArn" ],
+  "readOnlyProperties" : [ "/properties/DeferMaintenanceIdentifier", "/properties/Endpoint/Port", "/properties/Endpoint/Address", "/properties/ClusterNamespaceArn", "/properties/MasterPasswordSecretArn", "/properties/SystemTableIntegration/S3TableNamespace" ],
   "description" : "Resource Type definition for AWS::Redshift::Cluster",
   "createOnlyProperties" : [ "/properties/ClusterIdentifier", "/properties/OwnerAccount", "/properties/SnapshotIdentifier", "/properties/DBName", "/properties/SnapshotClusterIdentifier", "/properties/ClusterSubnetGroupName", "/properties/MasterUsername" ],
   "primaryIdentifier" : [ "/properties/ClusterIdentifier" ],
@@ -19,11 +19,11 @@
       "permissions" : [ "redshift:DescribeClusters", "redshift:DescribeLoggingStatus", "redshift:DescribeSnapshotCopyGrant", "redshift:DescribeClusterDbRevisions", "redshift:DescribeTags", "redshift:GetResourcePolicy" ]
     },
     "create" : {
-      "permissions" : [ "iam:PassRole", "iam:CreateServiceLinkedRole", "redshift:DescribeClusters", "redshift:CreateCluster", "redshift:RestoreFromClusterSnapshot", "redshift:EnableLogging", "redshift:DescribeLoggingStatus", "redshift:CreateTags", "redshift:DescribeTags", "redshift:GetResourcePolicy", "redshift:PutResourcePolicy", "redshift:ModifyClusterMaintenance", "ec2:DescribeAddresses", "ec2:DescribeAvailabilityZones", "ec2:DescribeInternetGateways", "ec2:DescribeNetworkAcls", "ec2:DescribeNetworkInterfaces", "ec2:DescribeRouteTables", "ec2:DescribeSecurityGroupRules", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcAttribute", "ec2:DescribeVpcEndpoints", "ec2:DescribeVpcs", "ec2:AssociateAddress", "ec2:CreateNetworkInterface", "ec2:ModifyNetworkInterfaceAttribute", "ec2:CreateVpcEndpoint", "ec2:ModifyVpcEndpoint", "ec2:AllocateAddress", "ec2:CreateSecurityGroup", "cloudwatch:PutMetricData", "kms:GenerateDataKey", "kms:CreateGrant", "kms:DescribeKey", "kms:Encrypt", "kms:Decrypt", "secretsmanager:CreateSecret", "secretsmanager:TagResource" ],
+      "permissions" : [ "iam:PassRole", "iam:CreateServiceLinkedRole", "redshift:DescribeClusters", "redshift:CreateCluster", "redshift:RestoreFromClusterSnapshot", "redshift:EnableLogging", "redshift:DescribeLoggingStatus", "redshift:CreateTags", "redshift:DescribeTags", "redshift:GetResourcePolicy", "redshift:PutResourcePolicy", "redshift:ModifyClusterMaintenance", "ec2:DescribeAddresses", "ec2:DescribeAvailabilityZones", "ec2:DescribeInternetGateways", "ec2:DescribeNetworkAcls", "ec2:DescribeNetworkInterfaces", "ec2:DescribeRouteTables", "ec2:DescribeSecurityGroupRules", "ec2:DescribeSecurityGroups", "ec2:DescribeSubnets", "ec2:DescribeVpcAttribute", "ec2:DescribeVpcEndpoints", "ec2:DescribeVpcs", "ec2:AssociateAddress", "ec2:CreateNetworkInterface", "ec2:ModifyNetworkInterfaceAttribute", "ec2:CreateVpcEndpoint", "ec2:ModifyVpcEndpoint", "ec2:AllocateAddress", "ec2:CreateSecurityGroup", "cloudwatch:PutMetricData", "kms:GenerateDataKey", "kms:CreateGrant", "kms:DescribeKey", "kms:Encrypt", "kms:Decrypt", "secretsmanager:CreateSecret", "secretsmanager:TagResource", "s3tables:CreateTableBucket", "s3tables:PutTableBucketEncryption", "s3tables:PutTableBucketPolicy" ],
       "timeoutInMinutes" : 2160
     },
     "update" : {
-      "permissions" : [ "iam:PassRole", "redshift:DescribeClusters", "redshift:ModifyCluster", "redshift:ModifyClusterIamRoles", "redshift:EnableLogging", "redshift:CreateTags", "redshift:DeleteTags", "redshift:DescribeTags", "redshift:DisableLogging", "redshift:DescribeLoggingStatus", "redshift:RebootCluster", "redshift:EnableSnapshotCopy", "redshift:DisableSnapshotCopy", "redshift:ModifySnapshotCopyRetentionPeriod", "redshift:ModifyAquaConfiguration", "redshift:ResizeCluster", "redshift:ModifyClusterMaintenance", "redshift:DescribeClusterDbRevisions", "redshift:ModifyClusterDbRevisions", "redshift:PauseCluster", "redshift:ResumeCluster", "redshift:RotateEncryptionKey", "redshift:FailoverPrimaryCompute", "redshift:PutResourcePolicy", "redshift:GetResourcePolicy", "redshift:DeleteResourcePolicy", "cloudwatch:PutMetricData", "kms:GenerateDataKey", "kms:CreateGrant", "kms:DescribeKey", "kms:Encrypt", "kms:Decrypt", "secretsmanager:CreateSecret", "secretsmanager:TagResource" ],
+      "permissions" : [ "iam:PassRole", "redshift:DescribeClusters", "redshift:ModifyCluster", "redshift:ModifyClusterIamRoles", "redshift:EnableLogging", "redshift:CreateTags", "redshift:DeleteTags", "redshift:DescribeTags", "redshift:DisableLogging", "redshift:DescribeLoggingStatus", "redshift:RebootCluster", "redshift:EnableSnapshotCopy", "redshift:DisableSnapshotCopy", "redshift:ModifySnapshotCopyRetentionPeriod", "redshift:ModifyAquaConfiguration", "redshift:ResizeCluster", "redshift:ModifyClusterMaintenance", "redshift:DescribeClusterDbRevisions", "redshift:ModifyClusterDbRevisions", "redshift:PauseCluster", "redshift:ResumeCluster", "redshift:RotateEncryptionKey", "redshift:FailoverPrimaryCompute", "redshift:PutResourcePolicy", "redshift:GetResourcePolicy", "redshift:DeleteResourcePolicy", "cloudwatch:PutMetricData", "kms:GenerateDataKey", "kms:CreateGrant", "kms:DescribeKey", "kms:Encrypt", "kms:Decrypt", "secretsmanager:CreateSecret", "secretsmanager:TagResource", "s3tables:CreateTableBucket", "s3tables:PutTableBucketEncryption", "s3tables:PutTableBucketPolicy" ],
       "timeoutInMinutes" : 2160
     },
     "list" : {
@@ -34,7 +34,7 @@
       "timeoutInMinutes" : 2160
     }
   },
-  "writeOnlyProperties" : [ "/properties/MasterUserPassword", "/properties/Classic", "/properties/SnapshotIdentifier", "/properties/DeferMaintenance", "/properties/DeferMaintenanceDuration", "/properties/ManageMasterPassword" ],
+  "writeOnlyProperties" : [ "/properties/MasterUserPassword", "/properties/Classic", "/properties/SnapshotIdentifier", "/properties/DeferMaintenance", "/properties/DeferMaintenanceDuration", "/properties/ManageMasterPassword", "/properties/SystemTableIntegration/KmsKeyId" ],
   "additionalProperties" : false,
   "definitions" : {
     "Endpoint" : {
@@ -91,6 +91,49 @@
         }
       },
       "required" : [ "Value", "Key" ]
+    },
+    "SystemTableIntegration" : {
+      "description" : "Publishes Amazon Redshift system tables to Amazon S3 Tables. Remove this property to stop publishing. Data already published is kept.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "KmsKeyId" : {
+          "description" : "The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist.",
+          "anyOf" : [ {
+            "relationshipRef" : {
+              "typeName" : "AWS::KMS::Key",
+              "propertyPath" : "/properties/Arn"
+            }
+          }, {
+            "relationshipRef" : {
+              "typeName" : "AWS::KMS::Key",
+              "propertyPath" : "/properties/KeyId"
+            }
+          } ],
+          "type" : "string"
+        },
+        "S3TableNamespace" : {
+          "description" : "The S3 Tables namespace that holds the published tables.",
+          "type" : "string"
+        },
+        "Granularity" : {
+          "description" : "Where published rows are stored. cluster (default) gives this cluster its own tables. account shares tables with other clusters in the same account and Region.",
+          "type" : "string",
+          "enum" : [ "cluster", "account" ]
+        },
+        "SystemTables" : {
+          "minItems" : 1,
+          "description" : "The SYS_* system tables to publish, for example sys_query_history. Use [\"all\"] to publish every supported system table, including ones added later.",
+          "insertionOrder" : false,
+          "type" : "array",
+          "items" : {
+            "minLength" : 1,
+            "pattern" : "^([Aa][Ll][Ll]|[Ss][Yy][Ss]_[A-Za-z0-9_]+)$",
+            "type" : "string"
+          }
+        }
+      },
+      "required" : [ "SystemTables" ]
     }
   },
   "properties" : {
@@ -149,6 +192,9 @@
       "items" : {
         "$ref" : "#/definitions/Tag"
       }
+    },
+    "SystemTableIntegration" : {
+      "$ref" : "#/definitions/SystemTableIntegration"
     },
     "SnapshotClusterIdentifier" : {
       "description" : "The name of the cluster the source snapshot was created from. This parameter is required if your IAM user has a policy containing a snapshot resource element that specifies anything other than * for the cluster name.",
