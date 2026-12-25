@@ -125,12 +125,14 @@
   "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
   "handlers" : {
     "create" : {
+      "timeoutInMinutes" : 65,
       "permissions" : [ "bedrock-agentcore:CreateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:TagResource", "bedrock-agentcore:ListTagsForResource" ]
     },
     "read" : {
       "permissions" : [ "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:ListTagsForResource" ]
     },
     "update" : {
+      "timeoutInMinutes" : 35,
       "permissions" : [ "bedrock-agentcore:UpdateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource" ]
     },
     "delete" : {
