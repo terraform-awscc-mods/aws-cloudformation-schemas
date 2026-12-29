@@ -13,6 +13,19 @@
       "type" : "string",
       "enum" : [ "vpc", "public" ]
     },
+    "Integration" : {
+      "description" : "An opt-in integration requested for the serverless cache.",
+      "type" : "object",
+      "properties" : {
+        "IntegrationType" : {
+          "description" : "The type of the integration. Valid value is dynamodb.",
+          "type" : "string",
+          "enum" : [ "dynamodb" ]
+        }
+      },
+      "additionalProperties" : false,
+      "required" : [ "IntegrationType" ]
+    },
     "CacheUsageLimits" : {
       "description" : "The cache capacity limit of the Serverless Cache.",
       "type" : "object",
@@ -182,6 +195,15 @@
     "ConnectionType" : {
       "$ref" : "#/definitions/ConnectionType"
     },
+    "Integrations" : {
+      "description" : "The opt-in integrations requested for the Serverless Cache.",
+      "type" : "array",
+      "uniqueItems" : true,
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/Integration"
+      }
+    },
     "CreateTime" : {
       "description" : "The creation time of the Serverless Cache.",
       "type" : "string"
@@ -215,8 +237,8 @@
   },
   "additionalProperties" : false,
   "readOnlyProperties" : [ "/properties/FullEngineVersion", "/properties/CreateTime", "/properties/Status", "/properties/Endpoint/Address", "/properties/Endpoint/Port", "/properties/ReaderEndpoint/Address", "/properties/ReaderEndpoint/Port", "/properties/ARN" ],
-  "writeOnlyProperties" : [ "/properties/SnapshotArnsToRestore", "/properties/FinalSnapshotName" ],
-  "createOnlyProperties" : [ "/properties/ServerlessCacheName", "/properties/KmsKeyId", "/properties/SnapshotArnsToRestore", "/properties/SubnetIds", "/properties/NetworkType", "/properties/ConnectionType" ],
+  "writeOnlyProperties" : [ "/properties/SnapshotArnsToRestore", "/properties/FinalSnapshotName", "/properties/Integrations" ],
+  "createOnlyProperties" : [ "/properties/ServerlessCacheName", "/properties/KmsKeyId", "/properties/SnapshotArnsToRestore", "/properties/SubnetIds", "/properties/NetworkType", "/properties/ConnectionType", "/properties/Integrations" ],
   "required" : [ "ServerlessCacheName", "Engine" ],
   "primaryIdentifier" : [ "/properties/ServerlessCacheName" ],
   "handlers" : {
