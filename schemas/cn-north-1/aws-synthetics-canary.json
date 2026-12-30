@@ -474,6 +474,9 @@
       "permissions" : [ "synthetics:DescribeCanaries" ]
     }
   },
+  "propertyTransform" : {
+    "/properties/Schedule/Expression" : "Expression $OR $replace(Expression, /^rate\\(0 minutes?\\)$/, \"rate(0 hour)\") $OR $replace(Expression, /^rate\\(60 minutes?\\)$/, \"rate(1 hour)\")"
+  },
   "additionalProperties" : false,
   "createOnlyProperties" : [ "/properties/Name" ],
   "primaryIdentifier" : [ "/properties/Name" ],

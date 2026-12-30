@@ -22,7 +22,7 @@
     },
     "VersionDescription" : {
       "type" : "string",
-      "description" : "A note on the template's latest version. It can't be set when the template is created, because version 1 has no note. Setting or changing it in a stack update creates a new version.",
+      "description" : "A note on the template's latest version. When the template is created it can only be Initial version, the note of version 1. Setting or changing it in a stack update creates a new version.",
       "maxLength" : 500
     },
     "TestBoundary" : {

@@ -1,175 +1,103 @@
 {
+  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses.git",
+  "tagging" : {
+    "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource" ],
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "tagProperty" : "/properties/Tags",
+    "cloudFormationSystemTags" : true
+  },
+  "handlers" : {
+    "read" : {
+      "permissions" : [ "ses:GetConfigurationSet", "ses:DescribeConfigurationSet" ]
+    },
+    "create" : {
+      "permissions" : [ "ses:CreateConfigurationSet", "ses:UntagResource", "ses:TagResource", "ses:DescribeConfigurationSet", "ses:GetConfigurationSet" ]
+    },
+    "update" : {
+      "permissions" : [ "ses:PutConfigurationSetTrackingOptions", "ses:PutConfigurationSetDeliveryOptions", "ses:PutConfigurationSetReputationOptions", "ses:PutConfigurationSetSendingOptions", "ses:PutConfigurationSetSuppressionOptions", "ses:PutConfigurationSetVdmOptions", "ses:PutConfigurationSetArchivingOptions", "ses:UpdateConfigurationSet", "ses:DescribeConfigurationSet", "ses:UntagResource", "ses:TagResource" ]
+    },
+    "list" : {
+      "permissions" : [ "ses:ListConfigurationSets" ]
+    },
+    "delete" : {
+      "permissions" : [ "ses:DeleteConfigurationSet" ]
+    }
+  },
   "typeName" : "AWS::SES::ConfigurationSet",
   "description" : "Resource schema for AWS::SES::ConfigurationSet.",
-  "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ses.git",
+  "createOnlyProperties" : [ "/properties/Name" ],
+  "additionalProperties" : false,
+  "primaryIdentifier" : [ "/properties/Name" ],
   "definitions" : {
-    "Tag" : {
-      "type" : "object",
-      "properties" : {
-        "Key" : {
-          "type" : "string",
-          "minLength" : 1,
-          "maxLength" : 128
-        },
-        "Value" : {
-          "type" : "string",
-          "minLength" : 0,
-          "maxLength" : 256
-        }
-      },
-      "required" : [ "Key", "Value" ],
-      "additionalProperties" : false
-    },
-    "TrackingOptions" : {
-      "description" : "An object that defines the open and click tracking options for emails that you send using the configuration set.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "CustomRedirectDomain" : {
-          "type" : "string",
-          "description" : "The domain to use for tracking open and click events."
-        },
-        "HttpsPolicy" : {
-          "type" : "string",
-          "description" : "The https policy to use for tracking open and click events.",
-          "pattern" : "REQUIRE|REQUIRE_OPEN_ONLY|OPTIONAL"
-        },
-        "MessageThreading" : {
-          "$ref" : "#/definitions/MessageThreading"
-        }
-      }
-    },
-    "MessageThreading" : {
-      "description" : "An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "Status" : {
-          "type" : "string",
-          "description" : "Specifies whether message threading is enabled for the configuration set.",
-          "enum" : [ "ENABLED", "DISABLED" ]
-        },
-        "ReplyRuleSetArn" : {
-          "type" : "string",
-          "description" : "The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.",
-          "minLength" : 20,
-          "maxLength" : 1011,
-          "pattern" : "^arn:(aws|aws-[a-z-]+):ses:[a-z]{2,4}-[a-z-]+-[0-9]:[0-9]{1,20}:mailmanager-rule-set/rs-[a-z0-9]{24,62}$"
-        },
-        "ReplyToLocalPartPrefix" : {
-          "type" : "string",
-          "description" : "The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.",
-          "maxLength" : 16,
-          "pattern" : "^([A-Za-z0-9]([A-Za-z0-9_-]*[A-Za-z0-9])?)?$"
-        },
-        "ReplyToDisplayName" : {
-          "type" : "string",
-          "description" : "The display name of the Reply-To address.",
-          "maxLength" : 64,
-          "pattern" : "^[^\\r\\n\"\\\\]*$"
-        }
-      },
-      "required" : [ "Status" ]
-    },
-    "DeliveryOptions" : {
-      "description" : "An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "TlsPolicy" : {
-          "type" : "string",
-          "description" : "Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require , messages are only delivered if a TLS connection can be established. If the value is Optional , messages can be delivered in plain text if a TLS connection can't be established.",
-          "pattern" : "REQUIRE|OPTIONAL"
-        },
-        "SendingPoolName" : {
-          "type" : "string",
-          "description" : "The name of the dedicated IP pool to associate with the configuration set."
-        },
-        "MaxDeliverySeconds" : {
-          "type" : "number",
-          "description" : "Specifies the maximum time until which SES will retry sending emails",
-          "minimum" : 300,
-          "maximum" : 50400
-        }
-      }
-    },
-    "ArchivingOptions" : {
-      "description" : "An object that defines a MailManager archive that is used to preserve emails that you send using the configuration set.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ArchiveArn" : {
-          "type" : "string",
-          "description" : "The ARN of the MailManager archive to associate with the configuration set."
-        }
-      }
-    },
-    "ReputationOptions" : {
-      "description" : "An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.",
-      "type" : "object",
-      "additionalProperties" : false,
-      "properties" : {
-        "ReputationMetricsEnabled" : {
-          "type" : "boolean",
-          "description" : "If true , tracking of reputation metrics is enabled for the configuration set. If false , tracking of reputation metrics is disabled for the configuration set.",
-          "pattern" : "true|false"
-        }
-      }
-    },
     "SendingOptions" : {
       "description" : "An object that defines whether or not Amazon SES can send email that you send using the configuration set.",
-      "type" : "object",
       "additionalProperties" : false,
+      "type" : "object",
       "properties" : {
         "SendingEnabled" : {
-          "type" : "boolean",
-          "pattern" : "true|false"
+          "pattern" : "true|false",
+          "type" : "boolean"
         }
       }
+    },
+    "DashboardOptions" : {
+      "description" : "Preferences regarding the Dashboard feature.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "EngagementMetrics" : {
+          "pattern" : "ENABLED|DISABLED",
+          "description" : "Whether emails sent with this configuration set have engagement tracking enabled.",
+          "type" : "string"
+        }
+      },
+      "required" : [ "EngagementMetrics" ]
     },
     "SuppressionOptions" : {
       "description" : "An object that contains information about the suppression list preferences for your account.",
-      "type" : "object",
       "additionalProperties" : false,
+      "type" : "object",
       "properties" : {
         "SuppressedReasons" : {
-          "type" : "array",
           "uniqueItems" : false,
-          "insertionOrder" : false,
           "description" : "A list that contains the reasons that email addresses are automatically added to the suppression list for your account.",
+          "insertionOrder" : false,
+          "type" : "array",
           "items" : {
-            "type" : "string",
+            "pattern" : "BOUNCE|COMPLAINT",
             "description" : "The reason that the address was added to the suppression list for your account",
-            "pattern" : "BOUNCE|COMPLAINT"
+            "type" : "string"
           }
         },
         "ValidationOptions" : {
-          "type" : "object",
           "description" : "An object that contains information about the validation options for your account.",
           "additionalProperties" : false,
+          "type" : "object",
           "properties" : {
             "ConditionThreshold" : {
-              "type" : "object",
               "description" : "The condition threshold settings for suppression validation.",
               "additionalProperties" : false,
+              "type" : "object",
               "properties" : {
-                "ConditionThresholdEnabled" : {
-                  "type" : "string",
-                  "description" : "Whether the condition threshold is enabled or disabled.",
-                  "pattern" : "ENABLED|DISABLED"
-                },
                 "OverallConfidenceThreshold" : {
-                  "type" : "object",
                   "description" : "The overall confidence threshold settings.",
                   "additionalProperties" : false,
+                  "type" : "object",
                   "properties" : {
                     "ConfidenceVerdictThreshold" : {
-                      "type" : "string",
+                      "pattern" : "MEDIUM|HIGH|MANAGED",
                       "description" : "The confidence verdict threshold level.",
-                      "pattern" : "MEDIUM|HIGH|MANAGED"
+                      "type" : "string"
                     }
                   },
                   "required" : [ "ConfidenceVerdictThreshold" ]
+                },
+                "ConditionThresholdEnabled" : {
+                  "pattern" : "ENABLED|DISABLED",
+                  "description" : "Whether the condition threshold is enabled or disabled.",
+                  "type" : "string"
                 }
               },
               "required" : [ "ConditionThresholdEnabled" ]
@@ -179,36 +107,83 @@
         }
       }
     },
-    "DashboardOptions" : {
-      "type" : "object",
-      "description" : "Preferences regarding the Dashboard feature.",
+    "ReputationOptions" : {
+      "description" : "An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.",
       "additionalProperties" : false,
+      "type" : "object",
       "properties" : {
-        "EngagementMetrics" : {
-          "type" : "string",
-          "description" : "Whether emails sent with this configuration set have engagement tracking enabled.",
-          "pattern" : "ENABLED|DISABLED"
+        "ReputationMetricsEnabled" : {
+          "pattern" : "true|false",
+          "description" : "If true , tracking of reputation metrics is enabled for the configuration set. If false , tracking of reputation metrics is disabled for the configuration set.",
+          "type" : "boolean"
+        }
+      }
+    },
+    "ContactListOptions" : {
+      "description" : "The contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. To stop applying a contact list, remove this property. While a configuration set uses a contact list or topic, you can't delete that list or remove that topic from it.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "ListManagementOptions" : {
+          "$ref" : "#/definitions/ListManagementOptions"
         }
       },
-      "required" : [ "EngagementMetrics" ]
+      "required" : [ "ListManagementOptions" ]
+    },
+    "ListManagementOptions" : {
+      "description" : "The contact list, and optionally the topic, to apply to emails that you send using the configuration set.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "ContactListName" : {
+          "pattern" : "^[a-zA-Z0-9_-]{1,64}$",
+          "description" : "The name of the contact list.",
+          "type" : "string"
+        },
+        "TopicName" : {
+          "pattern" : "^[a-zA-Z0-9_-]{1,64}$",
+          "description" : "The name of the topic.",
+          "type" : "string"
+        }
+      },
+      "required" : [ "ContactListName" ]
     },
     "GuardianOptions" : {
-      "type" : "object",
       "description" : "Preferences regarding the Guardian feature.",
       "additionalProperties" : false,
+      "type" : "object",
       "properties" : {
         "OptimizedSharedDelivery" : {
-          "type" : "string",
+          "pattern" : "ENABLED|DISABLED",
           "description" : "Whether emails sent with this configuration set have optimized delivery algorithm enabled.",
-          "pattern" : "ENABLED|DISABLED"
+          "type" : "string"
         }
       },
       "required" : [ "OptimizedSharedDelivery" ]
     },
+    "TrackingOptions" : {
+      "description" : "An object that defines the open and click tracking options for emails that you send using the configuration set.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "HttpsPolicy" : {
+          "pattern" : "REQUIRE|REQUIRE_OPEN_ONLY|OPTIONAL",
+          "description" : "The https policy to use for tracking open and click events.",
+          "type" : "string"
+        },
+        "CustomRedirectDomain" : {
+          "description" : "The domain to use for tracking open and click events.",
+          "type" : "string"
+        },
+        "MessageThreading" : {
+          "$ref" : "#/definitions/MessageThreading"
+        }
+      }
+    },
     "VdmOptions" : {
       "description" : "An object that contains Virtual Deliverability Manager (VDM) settings for this configuration set.",
-      "type" : "object",
       "additionalProperties" : false,
+      "type" : "object",
       "properties" : {
         "DashboardOptions" : {
           "$ref" : "#/definitions/DashboardOptions"
@@ -217,28 +192,102 @@
           "$ref" : "#/definitions/GuardianOptions"
         }
       }
+    },
+    "Tag" : {
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "Value" : {
+          "minLength" : 0,
+          "type" : "string",
+          "maxLength" : 256
+        },
+        "Key" : {
+          "minLength" : 1,
+          "type" : "string",
+          "maxLength" : 128
+        }
+      },
+      "required" : [ "Key", "Value" ]
+    },
+    "ArchivingOptions" : {
+      "description" : "An object that defines a MailManager archive that is used to preserve emails that you send using the configuration set.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "ArchiveArn" : {
+          "description" : "The ARN of the MailManager archive to associate with the configuration set.",
+          "type" : "string"
+        }
+      }
+    },
+    "DeliveryOptions" : {
+      "description" : "An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "MaxDeliverySeconds" : {
+          "description" : "Specifies the maximum time until which SES will retry sending emails",
+          "maximum" : 50400,
+          "type" : "number",
+          "minimum" : 300
+        },
+        "SendingPoolName" : {
+          "description" : "The name of the dedicated IP pool to associate with the configuration set.",
+          "type" : "string"
+        },
+        "TlsPolicy" : {
+          "pattern" : "REQUIRE|OPTIONAL",
+          "description" : "Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require , messages are only delivered if a TLS connection can be established. If the value is Optional , messages can be delivered in plain text if a TLS connection can't be established.",
+          "type" : "string"
+        }
+      }
+    },
+    "MessageThreading" : {
+      "description" : "An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "Status" : {
+          "description" : "Specifies whether message threading is enabled for the configuration set.",
+          "type" : "string",
+          "enum" : [ "ENABLED", "DISABLED" ]
+        },
+        "ReplyToDisplayName" : {
+          "pattern" : "^[^\\r\\n\"\\\\]*$",
+          "description" : "The display name of the Reply-To address.",
+          "type" : "string",
+          "maxLength" : 64
+        },
+        "ReplyToLocalPartPrefix" : {
+          "pattern" : "^([A-Za-z0-9]([A-Za-z0-9_-]*[A-Za-z0-9])?)?$",
+          "description" : "The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.",
+          "type" : "string",
+          "maxLength" : 16
+        },
+        "ReplyRuleSetArn" : {
+          "minLength" : 20,
+          "pattern" : "^arn:(aws|aws-[a-z-]+):ses:[a-z]{2,4}-[a-z-]+-[0-9]:[0-9]{1,20}:mailmanager-rule-set/rs-[a-z0-9]{24,62}$",
+          "description" : "The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.",
+          "type" : "string",
+          "maxLength" : 1011
+        }
+      },
+      "required" : [ "Status" ]
     }
   },
   "properties" : {
-    "Name" : {
-      "description" : "The name of the configuration set.",
-      "type" : "string",
-      "pattern" : "^[a-zA-Z0-9_-]{1,64}$"
-    },
-    "TrackingOptions" : {
-      "$ref" : "#/definitions/TrackingOptions"
-    },
-    "DeliveryOptions" : {
-      "$ref" : "#/definitions/DeliveryOptions"
-    },
-    "ReputationOptions" : {
-      "$ref" : "#/definitions/ReputationOptions"
-    },
     "SendingOptions" : {
       "$ref" : "#/definitions/SendingOptions"
     },
     "SuppressionOptions" : {
       "$ref" : "#/definitions/SuppressionOptions"
+    },
+    "TrackingOptions" : {
+      "$ref" : "#/definitions/TrackingOptions"
+    },
+    "ReputationOptions" : {
+      "$ref" : "#/definitions/ReputationOptions"
     },
     "VdmOptions" : {
       "$ref" : "#/definitions/VdmOptions"
@@ -246,43 +295,26 @@
     "ArchivingOptions" : {
       "$ref" : "#/definitions/ArchivingOptions"
     },
+    "ContactListOptions" : {
+      "$ref" : "#/definitions/ContactListOptions"
+    },
+    "DeliveryOptions" : {
+      "$ref" : "#/definitions/DeliveryOptions"
+    },
     "Tags" : {
+      "minItems" : 0,
+      "maxItems" : 50,
       "description" : "The tags (keys and values) associated with the contact list.",
-      "type" : "array",
       "insertionOrder" : false,
+      "type" : "array",
       "items" : {
         "$ref" : "#/definitions/Tag"
-      },
-      "minItems" : 0,
-      "maxItems" : 50
-    }
-  },
-  "createOnlyProperties" : [ "/properties/Name" ],
-  "primaryIdentifier" : [ "/properties/Name" ],
-  "additionalProperties" : false,
-  "tagging" : {
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "cloudFormationSystemTags" : true,
-    "tagProperty" : "/properties/Tags",
-    "permissions" : [ "ses:TagResource", "ses:UntagResource", "ses:ListTagsForResource" ]
-  },
-  "handlers" : {
-    "create" : {
-      "permissions" : [ "ses:CreateConfigurationSet", "ses:UntagResource", "ses:TagResource", "ses:DescribeConfigurationSet", "ses:GetConfigurationSet" ]
+      }
     },
-    "read" : {
-      "permissions" : [ "ses:GetConfigurationSet", "ses:DescribeConfigurationSet" ]
-    },
-    "update" : {
-      "permissions" : [ "ses:PutConfigurationSetTrackingOptions", "ses:PutConfigurationSetDeliveryOptions", "ses:PutConfigurationSetReputationOptions", "ses:PutConfigurationSetSendingOptions", "ses:PutConfigurationSetSuppressionOptions", "ses:PutConfigurationSetVdmOptions", "ses:PutConfigurationSetArchivingOptions", "ses:UpdateConfigurationSet", "ses:DescribeConfigurationSet", "ses:UntagResource", "ses:TagResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "ses:DeleteConfigurationSet" ]
-    },
-    "list" : {
-      "permissions" : [ "ses:ListConfigurationSets" ]
+    "Name" : {
+      "pattern" : "^[a-zA-Z0-9_-]{1,64}$",
+      "description" : "The name of the configuration set.",
+      "type" : "string"
     }
   }
 }

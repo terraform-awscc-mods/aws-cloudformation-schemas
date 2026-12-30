@@ -372,6 +372,10 @@
       "required" : [ "Arn" ],
       "additionalProperties" : false
     },
+    "ListingFailureMode" : {
+      "type" : "string",
+      "enum" : [ "FAIL_FAST", "SKIP_FAILED" ]
+    },
     "MCPGatewayConfiguration" : {
       "type" : "object",
       "properties" : {
@@ -398,6 +402,9 @@
         },
         "DisableMcpListToolsPagination" : {
           "type" : "boolean"
+        },
+        "ListingFailureMode" : {
+          "$ref" : "#/definitions/ListingFailureMode"
         }
       },
       "additionalProperties" : false

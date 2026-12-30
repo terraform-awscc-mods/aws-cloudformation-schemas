@@ -19,10 +19,12 @@
       "permissions" : [ "ssm:DescribeAssociation", "ssm:ListTagsForResource", "resource-groups:GetGroupQuery", "resource-groups:ListGroups", "resource-groups:ListGroupResources" ]
     },
     "create" : {
-      "permissions" : [ "ec2:DescribeInstanceStatus", "iam:PassRole", "iam:CreateServiceLinkedRole", "ssm:CreateAssociation", "ssm:DescribeAssociation", "ssm:GetCalendarState", "ssm:AddTagsToResource", "ssm:ListTagsForResource" ]
+      "permissions" : [ "ec2:DescribeInstanceStatus", "iam:PassRole", "iam:CreateServiceLinkedRole", "ssm:CreateAssociation", "ssm:DescribeAssociation", "ssm:GetCalendarState", "ssm:AddTagsToResource", "ssm:ListTagsForResource" ],
+      "timeoutInMinutes" : 2160
     },
     "update" : {
-      "permissions" : [ "iam:PassRole", "ssm:UpdateAssociation", "ssm:DescribeAssociation", "ssm:GetCalendarState", "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource", "ssm:ListTagsForResource" ]
+      "permissions" : [ "iam:PassRole", "ssm:UpdateAssociation", "ssm:DescribeAssociation", "ssm:GetCalendarState", "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource", "ssm:ListTagsForResource" ],
+      "timeoutInMinutes" : 2160
     },
     "list" : {
       "permissions" : [ "ssm:ListAssociations" ]
@@ -180,6 +182,7 @@
       "maxLength" : 512
     },
     "WaitForSuccessTimeoutSeconds" : {
+      "description" : "Seconds to wait for the association to report Success. Values above 128700 (35 hours 45 minutes) are treated as 128700.",
       "maximum" : 172800,
       "type" : "integer",
       "minimum" : 15

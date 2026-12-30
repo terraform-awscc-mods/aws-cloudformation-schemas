@@ -42,6 +42,11 @@
         },
         "DefaultSubscriptionStatus" : {
           "type" : "string"
+        },
+        "SubscriptionManagement" : {
+          "description" : "Specifies whether Amazon SES manages subscriptions for the topic. If the value is DISABLED, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, Amazon SES manages subscriptions. You can't change this value for an existing topic. If a topic is DISABLED and your template doesn't specify DISABLED, updates to the contact list and their rollbacks fail.",
+          "type" : "string",
+          "enum" : [ "DISABLED" ]
         }
       },
       "required" : [ "TopicName", "DisplayName", "DefaultSubscriptionStatus" ],
@@ -60,7 +65,7 @@
       "maxLength" : 500
     },
     "Topics" : {
-      "description" : "The topics associated with the contact list.",
+      "description" : "The topics associated with the contact list. You can't remove a topic that a configuration set uses in its ContactListOptions.",
       "type" : "array",
       "insertionOrder" : false,
       "items" : {
@@ -68,6 +73,19 @@
       },
       "minItems" : 0,
       "maxItems" : 20
+    },
+    "AttributesSchema" : {
+      "description" : "The contact attributes schema of the contact list. The schema maps each attribute name to its type: STRING, NUMBER, BOOLEAN, or DATE. An attribute name can't start with ses: or be *. To remove the schema, remove this property. An attribute that you add, or whose type you change, is PENDING until Amazon SES indexes the existing contacts. While any attribute is PENDING, an update that changes the schema retries for up to 90 minutes and then fails.",
+      "type" : "object",
+      "minProperties" : 1,
+      "maxProperties" : 20,
+      "patternProperties" : {
+        "^[^\\p{C}\\p{Z}$]{1,64}$" : {
+          "type" : "string",
+          "enum" : [ "STRING", "NUMBER", "BOOLEAN", "DATE" ]
+        }
+      },
+      "additionalProperties" : false
     },
     "Tags" : {
       "description" : "The tags (keys and values) associated with the contact list.",

@@ -46,18 +46,18 @@
   "handlers" : {
     "create" : {
       "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:DescribeTopicDynamicConfiguration", "kafka-cluster:CreateTopic" ],
-      "timeoutInMinutes" : 5
+      "timeoutInMinutes" : 60
     },
     "read" : {
       "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:DescribeTopicDynamicConfiguration" ]
     },
     "update" : {
       "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:AlterTopic", "kafka-cluster:AlterTopicDynamicConfiguration" ],
-      "timeoutInMinutes" : 5
+      "timeoutInMinutes" : 60
     },
     "delete" : {
       "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic", "kafka-cluster:DescribeTopicDynamicConfiguration", "kafka-cluster:DeleteTopic" ],
-      "timeoutInMinutes" : 5
+      "timeoutInMinutes" : 60
     },
     "list" : {
       "permissions" : [ "kafka-cluster:Connect", "kafka-cluster:DescribeTopic" ]
