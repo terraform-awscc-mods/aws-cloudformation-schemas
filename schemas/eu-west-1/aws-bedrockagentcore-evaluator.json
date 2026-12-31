@@ -281,6 +281,9 @@
         },
         "Reasoning" : {
           "$ref" : "#/definitions/ReasoningConfiguration"
+        },
+        "PromptCachingConfig" : {
+          "$ref" : "#/definitions/PromptCachingConfiguration"
         }
       },
       "required" : [ "ModelId" ],
@@ -299,6 +302,22 @@
       },
       "additionalProperties" : false
     },
+    "PromptCachingConfiguration" : {
+      "type" : "object",
+      "description" : "The prompt caching configuration for the evaluator's model calls. When omitted, prompt caching follows the model's default behavior.",
+      "properties" : {
+        "Mode" : {
+          "$ref" : "#/definitions/PromptCachingMode"
+        }
+      },
+      "required" : [ "Mode" ],
+      "additionalProperties" : false
+    },
+    "PromptCachingMode" : {
+      "type" : "string",
+      "description" : "How prompt caching applies to the evaluator's model calls. MODEL_DEFAULT adds no cache points and leaves the model's own caching behavior. SERVICE_MANAGED places cache points in the session history and honors cache point markers in the instructions. DISABLED turns off prompt caching where the model supports it.",
+      "enum" : [ "MODEL_DEFAULT", "SERVICE_MANAGED", "DISABLED" ]
+    },
     "BedrockEvaluatorModelConfig" : {
       "type" : "object",
       "description" : "The configuration for using Amazon Bedrock models in evaluator assessments.",
@@ -313,6 +332,9 @@
         "AdditionalModelRequestFields" : {
           "type" : "object",
           "description" : "Additional model-specific request fields."
+        },
+        "PromptCachingConfig" : {
+          "$ref" : "#/definitions/PromptCachingConfiguration"
         }
       },
       "required" : [ "ModelId" ],

@@ -1,26 +1,29 @@
 {
-  "typeName" : "AWS::ElasticLoadBalancingV2::ListenerCertificate",
-  "description" : "Resource Type definition for AWS::ElasticLoadBalancingV2::ListenerCertificate",
-  "additionalProperties" : false,
-  "properties" : {
-    "ListenerArn" : {
-      "type" : "string"
+  "tagging" : {
+    "taggable" : false
+  },
+  "$schema" : "https://raw.githubusercontent.com/aws-cloudformation/cloudformation-resource-schema/blob/master/src/main/resources/schema/provider.definition.schema.v1.json",
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "elasticloadbalancing:AddListenerCertificates" ]
     },
-    "Certificates" : {
-      "type" : "array",
-      "uniqueItems" : true,
-      "items" : {
-        "$ref" : "#/definitions/Certificate"
-      }
+    "update" : {
+      "permissions" : [ "elasticloadbalancing:RemoveListenerCertificates", "elasticloadbalancing:AddListenerCertificates" ]
     },
-    "Id" : {
-      "type" : "string"
+    "delete" : {
+      "permissions" : [ "elasticloadbalancing:RemoveListenerCertificates" ]
     }
   },
+  "typeName" : "AWS::ElasticLoadBalancingV2::ListenerCertificate",
+  "readOnlyProperties" : [ "/properties/Id" ],
+  "description" : "Resource Type definition for AWS::ElasticLoadBalancingV2::ListenerCertificate",
+  "createOnlyProperties" : [ "/properties/ListenerArn" ],
+  "additionalProperties" : false,
+  "primaryIdentifier" : [ "/properties/Id" ],
   "definitions" : {
     "Certificate" : {
-      "type" : "object",
       "additionalProperties" : false,
+      "type" : "object",
       "properties" : {
         "CertificateArn" : {
           "type" : "string"
@@ -28,8 +31,24 @@
       }
     }
   },
-  "required" : [ "ListenerArn", "Certificates" ],
-  "createOnlyProperties" : [ "/properties/ListenerArn" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/Id" ]
+  "properties" : {
+    "ListenerArn" : {
+      "description" : "The Amazon Resource Name (ARN) of the listener.",
+      "type" : "string"
+    },
+    "Certificates" : {
+      "uniqueItems" : false,
+      "description" : "The certificate. You can specify one certificate per resource.",
+      "insertionOrder" : false,
+      "type" : "array",
+      "items" : {
+        "$ref" : "#/definitions/Certificate"
+      }
+    },
+    "Id" : {
+      "description" : "The provider-assigned unique ID for this managed resource",
+      "type" : "string"
+    }
+  },
+  "required" : [ "Certificates", "ListenerArn" ]
 }

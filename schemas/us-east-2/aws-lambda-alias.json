@@ -113,7 +113,7 @@
     },
     "update" : {
       "permissions" : [ "lambda:UpdateAlias", "lambda:GetAlias", "lambda:PutProvisionedConcurrencyConfig", "lambda:DeleteProvisionedConcurrencyConfig", "lambda:GetProvisionedConcurrencyConfig", "codedeploy:CreateDeployment", "codedeploy:GetDeployment", "codedeploy:GetDeploymentGroup", "codedeploy:GetDeploymentConfig", "codedeploy:StopDeployment" ],
-      "timeoutInMinutes" : 120
+      "timeoutInMinutes" : 255
     }
   }
 }

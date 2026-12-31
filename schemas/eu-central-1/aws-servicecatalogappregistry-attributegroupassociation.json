@@ -31,6 +31,7 @@
   "required" : [ "Application", "AttributeGroup" ],
   "readOnlyProperties" : [ "/properties/ApplicationArn", "/properties/AttributeGroupArn" ],
   "createOnlyProperties" : [ "/properties/Application", "/properties/AttributeGroup" ],
+  "writeOnlyProperties" : [ "/properties/Application", "/properties/AttributeGroup" ],
   "primaryIdentifier" : [ "/properties/ApplicationArn", "/properties/AttributeGroupArn" ],
   "tagging" : {
     "taggable" : false,

@@ -4,7 +4,6 @@
   "definitions" : {
     "ApplicableTo" : {
       "type" : "object",
-      "description" : "Scoping: who the policy applies to.",
       "properties" : {
         "Type" : {
           "$ref" : "#/definitions/ApplicableToType"
@@ -19,7 +18,8 @@
         }
       },
       "required" : [ "Type" ],
-      "additionalProperties" : false
+      "additionalProperties" : false,
+      "description" : "Scoping: who the policy applies to."
     },
     "ApplicableToType" : {
       "type" : "string",
@@ -27,13 +27,13 @@
     },
     "AssetType" : {
       "type" : "string",
-      "description" : "Asset types that can be governed by approval policies.",
-      "enum" : [ "AGENT", "SPACE", "KNOWLEDGE_BASE", "FLOW" ]
+      "enum" : [ "AGENT", "SPACE", "KNOWLEDGE_BASE", "FLOW" ],
+      "description" : "Asset types that can be governed by approval policies."
     },
     "GovernedAction" : {
       "type" : "string",
-      "description" : "Actions that can be governed by approval policies.",
-      "enum" : [ "SHARE" ]
+      "enum" : [ "SHARE", "PUBLISH" ],
+      "description" : "Actions that can be governed by approval policies."
     }
   },
   "properties" : {

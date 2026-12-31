@@ -8,7 +8,7 @@
     "cloudFormationSystemTags" : false
   },
   "typeName" : "AWS::Batch::ComputeEnvironment",
-  "readOnlyProperties" : [ "/properties/ComputeEnvironmentArn", "/properties/ComputeResources/Ec2Configuration/*/BatchImageStatus", "/properties/EksConfiguration/AccessEntry/Status" ],
+  "readOnlyProperties" : [ "/properties/ComputeEnvironmentArn", "/properties/EcsClusterArn", "/properties/ComputeResources/Ec2Configuration/*/BatchImageStatus", "/properties/EksConfiguration/AccessEntry/Status" ],
   "description" : "Resource Type definition for AWS::Batch::ComputeEnvironment",
   "createOnlyProperties" : [ "/properties/ComputeResources/SpotIamFleetRole", "/properties/ComputeEnvironmentName", "/properties/Tags", "/properties/Type", "/properties/EksConfiguration/EksClusterArn", "/properties/EksConfiguration/KubernetesNamespace", "/properties/ComputeResources/ManagedInstancesProvider/InstanceLaunchTemplate/CapacityOptionType", "/properties/ComputeResources/ManagedInstancesProvider/InstanceLaunchTemplate/FipsEnabled" ],
   "primaryIdentifier" : [ "/properties/ComputeEnvironmentArn" ],
@@ -450,6 +450,10 @@
       "$ref" : "#/definitions/ComputeResources"
     },
     "State" : {
+      "type" : "string"
+    },
+    "EcsClusterArn" : {
+      "description" : "The Amazon Resource Name (ARN) of the underlying Amazon ECS cluster that the compute environment uses.",
       "type" : "string"
     },
     "EcsSettings" : {

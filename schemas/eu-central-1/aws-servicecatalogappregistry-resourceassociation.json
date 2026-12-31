@@ -34,6 +34,7 @@
   "required" : [ "Application", "Resource", "ResourceType" ],
   "readOnlyProperties" : [ "/properties/ApplicationArn", "/properties/ResourceArn" ],
   "createOnlyProperties" : [ "/properties/Application", "/properties/Resource", "/properties/ResourceType" ],
+  "writeOnlyProperties" : [ "/properties/Application", "/properties/Resource" ],
   "primaryIdentifier" : [ "/properties/ApplicationArn", "/properties/ResourceArn", "/properties/ResourceType" ],
   "tagging" : {
     "taggable" : false,

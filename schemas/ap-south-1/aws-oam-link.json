@@ -4,7 +4,7 @@
   "definitions" : {
     "ResourceType" : {
       "type" : "string",
-      "enum" : [ "AWS::CloudWatch::Metric", "AWS::Logs::LogGroup", "AWS::XRay::Trace", "AWS::ApplicationInsights::Application", "AWS::InternetMonitor::Monitor", "AWS::ApplicationSignals::Service", "AWS::ApplicationSignals::ServiceLevelObjective" ]
+      "enum" : [ "AWS::CloudWatch::Metric", "AWS::Logs::LogGroup", "AWS::XRay::Trace", "AWS::ApplicationInsights::Application", "AWS::InternetMonitor::Monitor", "AWS::ApplicationSignals::Service", "AWS::ApplicationSignals::ServiceLevelObjective", "AWS::CloudWatch::OTelMetric" ]
     },
     "LinkConfiguration" : {
       "type" : "object",

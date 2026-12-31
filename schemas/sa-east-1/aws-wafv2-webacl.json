@@ -1423,6 +1423,9 @@
         },
         "AWSManagedRulesAntiDDoSRuleSet" : {
           "$ref" : "#/definitions/AWSManagedRulesAntiDDoSRuleSet"
+        },
+        "AWSManagedRulesAISecurityRuleSet" : {
+          "$ref" : "#/definitions/AWSManagedRulesAISecurityRuleSet"
         }
       },
       "additionalProperties" : false
@@ -1554,6 +1557,66 @@
       "type" : "string",
       "maxLength" : 512,
       "minLength" : 1
+    },
+    "AWSManagedRulesAISecurityRuleSet" : {
+      "description" : "Configures how to use the AI Security AWS managed rule group in the web ACL.",
+      "type" : "object",
+      "properties" : {
+        "BedrockGuardrails" : {
+          "$ref" : "#/definitions/BedrockGuardrails"
+        }
+      },
+      "required" : [ "BedrockGuardrails" ],
+      "additionalProperties" : false
+    },
+    "BedrockGuardrails" : {
+      "description" : "Configures Amazon Bedrock Guardrails for the AI Security managed rule group. Specify exactly one of Disable, ProtectRequestOnly, or ProtectRequestAndResponse.",
+      "type" : "object",
+      "properties" : {
+        "Disable" : {
+          "$ref" : "#/definitions/DisableBedrockGuardrails"
+        },
+        "ProtectRequestOnly" : {
+          "$ref" : "#/definitions/BedrockGuardrailsRequestOnly"
+        },
+        "ProtectRequestAndResponse" : {
+          "$ref" : "#/definitions/BedrockGuardrailsRequestAndResponse"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "DisableBedrockGuardrails" : {
+      "description" : "Disables Amazon Bedrock Guardrails.",
+      "type" : "object"
+    },
+    "BedrockGuardrailsRequestOnly" : {
+      "description" : "Enables Amazon Bedrock Guardrails for web requests only.",
+      "type" : "object",
+      "properties" : {
+        "RoleArn" : {
+          "$ref" : "#/definitions/IAMRoleArn"
+        }
+      },
+      "required" : [ "RoleArn" ],
+      "additionalProperties" : false
+    },
+    "BedrockGuardrailsRequestAndResponse" : {
+      "description" : "Enables Amazon Bedrock Guardrails for web requests and responses.",
+      "type" : "object",
+      "properties" : {
+        "RoleArn" : {
+          "$ref" : "#/definitions/IAMRoleArn"
+        }
+      },
+      "required" : [ "RoleArn" ],
+      "additionalProperties" : false
+    },
+    "IAMRoleArn" : {
+      "description" : "The ARN of the IAM role that AWS WAF assumes to call Amazon Bedrock Guardrails. The caller must have iam:PassRole permission on this role.",
+      "type" : "string",
+      "minLength" : 20,
+      "maxLength" : 2048,
+      "pattern" : "^arn:aws[a-zA-Z-]*:iam::\\d{12}:role/(?:[\\x21-\\x7F]+/)?[\\w+=,.@-]+$"
     },
     "RequestInspection" : {
       "description" : "Configures the inspection of login requests",
@@ -2333,7 +2396,7 @@
   },
   "handlers" : {
     "create" : {
-      "permissions" : [ "wafv2:CreateWebACL", "wafv2:GetWebACL", "wafv2:ListTagsForResource", "wafv2:TagResource", "wafv2:UntagResource", "payments:GetConnectedAccount" ]
+      "permissions" : [ "wafv2:CreateWebACL", "wafv2:GetWebACL", "wafv2:ListTagsForResource", "wafv2:TagResource", "wafv2:UntagResource", "payments:GetConnectedAccount", "iam:PassRole" ]
     },
     "delete" : {
       "permissions" : [ "wafv2:DeleteWebACL", "wafv2:GetWebACL" ]
@@ -2342,7 +2405,7 @@
       "permissions" : [ "wafv2:GetWebACL", "wafv2:ListTagsForResource" ]
     },
     "update" : {
-      "permissions" : [ "wafv2:UpdateWebACL", "wafv2:GetWebACL", "wafv2:ListTagsForResource", "wafv2:TagResource", "wafv2:UntagResource", "payments:GetConnectedAccount" ]
+      "permissions" : [ "wafv2:UpdateWebACL", "wafv2:GetWebACL", "wafv2:ListTagsForResource", "wafv2:TagResource", "wafv2:UntagResource", "payments:GetConnectedAccount", "iam:PassRole" ]
     },
     "list" : {
       "permissions" : [ "wafv2:listWebACLs" ],
