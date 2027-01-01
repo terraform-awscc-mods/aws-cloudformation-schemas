@@ -37,7 +37,7 @@
     "SenderId" : {
       "description" : "The sender ID string to request.",
       "type" : "string",
-      "pattern" : "^[A-Z0-9_-]+$"
+      "pattern" : "^#?[A-Z0-9\\u00D1\\u00C7@&.+_-]+( [A-Z0-9\\u00D1\\u00C7@&.+_-]+)*$"
     },
     "DeletionProtectionEnabled" : {
       "description" : "When set to true the sender ID can't be deleted. By default this is set to false.",
